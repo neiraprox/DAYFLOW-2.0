@@ -191,25 +191,18 @@
 
 
     <section class="view" id="view-games">
-      <div class="section-head"><div><h2>Zona de juegos</h2><p>Una pausa para divertirte y poner a prueba tu memoria musical.</p></div><span class="badge">PLAY</span></div>
-      <div class="card" style="background:var(--dark);color:#f4f1ea;border:0"><div class="eyebrow" style="color:#bdb8ad">JUEGO MUSICAL</div><h2 style="font-size:25px;margin:8px 0;color:white">Adivina lo que sigue</h2><p style="color:#d0cbc1">Escucha un fragmento y adivina el nombre de la canción entre cuatro opciones.</p></div>
-      <div class="tabs" id="gameCategories"><button class="tab active" data-game-category="mjbruno">Michael Jackson + Bruno Mars</button><button class="tab" data-game-category="others">Los demás</button></div>
-      <div class="grid two-col">
-        <div class="card"><div class="row between"><h3 id="gameCategoryTitle">Michael Jackson y Bruno Mars</h3><span class="badge" id="gameCount">0 canciones</span></div><div id="gameTrackList" class="list"></div></div>
-        <div class="card"><h3>Añadir una canción propia</h3><form id="gameTrackForm" class="grid">
-          <label>Nombre de la canción<input id="gameSongTitle" placeholder="Ej. Billie Jean" required></label>
-          <label>Artista<input id="gameSongArtist" placeholder="Ej. Michael Jackson" required></label>
-          <label>Fuente de audio<select id="gameSongPlatform"><option value="youtube">YouTube</option><option value="spotify">Spotify</option></select></label>
-          <label>Enlace de la canción<input id="gameSongUrl" type="url" placeholder="Pega aquí el enlace" required></label>
-          <label>Respuesta correcta (nombre de la canción)<input id="gameCorrect" placeholder="Escribe el título correcto" required></label>
-          <label>Opción incorrecta 1<input id="gameWrong1" placeholder="Otro título posible" required></label>
-          <label>Opción incorrecta 2<input id="gameWrong2" placeholder="Otro título posible" required></label>
-          <label>Opción incorrecta 3<input id="gameWrong3" placeholder="Otro título posible" required></label>
-          <button class="btn" type="submit">Guardar canción</button>
-        </form><p style="margin-top:12px">Las canciones de la biblioteca ya vienen cargadas. Si añades una propia, pega el enlace de audio y escribe cuatro posibles títulos.</p></div>
+      <div class="section-head"><div><h2>Zona de juegos</h2><p>Escucha una canción sin ver su nombre y adivina cuál es.</p></div><span class="badge">PLAY</span></div>
+      <div class="card" style="background:var(--dark);color:#f4f1ea;border:0"><div class="eyebrow" style="color:#bdb8ad">RETO MUSICAL</div><h2 style="font-size:25px;margin:8px 0;color:white">Adivina la canción</h2><p style="color:#d0cbc1">El juego reproduce una canción al azar de tu paquete. El título y el artista permanecen ocultos hasta responder.</p></div>
+      <div class="card" style="margin-top:16px">
+        <div class="row between"><div><h3>Conectar Spotify</h3><p id="spotifyStatus">Inicia sesión para reproducir las canciones directamente.</p></div><button class="btn" id="spotifyLogin">Iniciar sesión en Spotify</button></div>
+        <div class="tiny muted" style="margin-top:10px">La reproducción directa requiere Spotify Premium y que el Client ID de tu aplicación esté configurado en el código.</div>
       </div>
-      <div class="card" id="gamePlayer" style="margin-top:16px"><div class="empty">Elige una canción de la lista para comenzar a jugar.</div></div>
-      <div class="card" style="margin-top:16px"><h3>Biblioteca de canciones</h3><div id="gameSuggestions" class="list"></div></div>
+      <div class="tabs" id="gameCategories"><button class="tab active" data-game-category="mjbruno">Michael Jackson + Bruno Mars (100)</button><button class="tab" data-game-category="others">Otros artistas (100)</button></div>
+      <div class="card"><div class="row between"><div><h3 id="gameCategoryTitle">Michael Jackson + Bruno Mars</h3><p id="gamePackageDescription">70 canciones populares de Michael Jackson y 30 de Bruno Mars.</p></div><span class="badge" id="gameCount">100 canciones</span></div>
+        <div class="row" style="margin-top:14px;flex-wrap:wrap"><button class="btn" id="gameStart" disabled>Jugar paquete aleatorio</button><button class="btn secondary" id="gameStop" disabled>Detener</button><span class="badge" id="gameScoreBadge">Puntos: 0</span></div>
+        <div id="gamePlayer" style="margin-top:18px"><div class="empty">Conecta Spotify y pulsa “Jugar paquete aleatorio”.</div></div>
+      </div>
+      <div class="card" style="margin-top:16px"><h3>Cómo funciona</h3><p>DAYFLOW elige una canción al azar del paquete, la busca en Spotify y la reproduce sin mostrar el título ni el artista. Después aparecen cuatro opciones. El nombre real solo se revela cuando respondes.</p></div>
     </section>
     <section class="view" id="view-meals"><div class="section-head"><div><h2>Alimentación</h2><p>Organiza tus comidas y horarios. Los planes son opcionales y editables.</p></div></div><div class="card"><h3>Planes semanales opcionales</h3><p>Elige un día para ver ideas de desayuno, almuerzo y cena. Puedes adaptar los platos a tus gustos y necesidades.</p><div class="tabs" id="mealPlanDays"><button class="tab active" data-meal-day="0">Lunes</button><button class="tab" data-meal-day="1">Martes</button><button class="tab" data-meal-day="2">Miércoles</button><button class="tab" data-meal-day="3">Jueves</button><button class="tab" data-meal-day="4">Viernes</button><button class="tab" data-meal-day="5">Sábado</button><button class="tab" data-meal-day="6">Domingo</button></div><div id="mealPlanPreview" class="list"></div><button class="btn soft" id="useMealPlan" style="margin-top:12px">Añadir este plan a mi agenda</button></div><div class="card" style="margin-top:16px"><h3>Mi plan personal</h3><div id="mealList"></div><form id="mealForm" class="form-grid" style="margin-top:15px"><label>Comida<input id="mealName" placeholder="Ej. Desayuno" required></label><label>Hora<input id="mealTime" type="time" value="08:00"></label><button class="btn" type="submit">Añadir comida</button></form></div></section>
     <section class="view" id="view-activity"><div class="section-head"><div><h2>Actividad</h2><p>Elige una rutina, sigue los ejercicios y registra lo que termines.</p></div></div>
@@ -339,120 +332,130 @@ function formatTime(n){return `${String(Math.floor(n/60)).padStart(2,"0")}:${Str
 function startTimer(){const item=routines[selectedRoutine].items[exerciseIndex];if(item[2]!=="seg"){toast("Este ejercicio se cuenta por repeticiones");return}if(timerInterval){stopTimer();$("#timerStart").textContent="Continuar";return}if(timerSeconds<=0)timerSeconds=item[1];$("#timerStart").textContent="Pausar";timerInterval=setInterval(()=>{timerSeconds--;$("#exerciseTimer").textContent=formatTime(timerSeconds);if(timerSeconds<=0){stopTimer();$("#timerStart").textContent="Iniciar de nuevo";$("#timerHint").textContent="¡Tiempo! Descansa si lo necesitas y pasa al siguiente.";toast("¡Ejercicio terminado!")}},1000)}
 function nextExercise(){stopTimer();const r=routines[selectedRoutine];if(exerciseIndex<r.items.length-1){exerciseIndex++;timerSeconds=0;renderRoutine();}else{const duration=Math.max(1,Math.round(r.items.reduce((a,x)=>a+(x[2]==="seg"?x[1]:35),0)/60));data.activities.push({name:"Rutina "+r.label,duration,date:today(),level:r.label,completed:true});save();selectedRoutine=null;exerciseIndex=0;timerSeconds=0;renderRoutine();toast("¡Rutina completada y guardada en tu actividad!")}}
 
-let gameCategory="mjbruno",activeGameTrack=null,gameScore=0;
-// Biblioteca precargada: canciones de álbumes estándar, sin remixes ni bonus de ediciones especiales.
-const builtInSongs = {
-mjbruno: `Got to Be There|Michael Jackson
-Rockin' Robin|Michael Jackson
-Ain't No Sunshine|Michael Jackson
-I Wanna Be Where You Are|Michael Jackson
-Girl Don't Take Your Love from Me|Michael Jackson
-Ben|Michael Jackson
-Greatest Show on Earth|Michael Jackson
-People Make the World Go 'Round|Michael Jackson
-We've Got a Good Thing Going|Michael Jackson
-You Can Cry on My Shoulder|Michael Jackson
-With a Child's Heart|Michael Jackson
-Happy|Michael Jackson
-Music and Me|Michael Jackson
-Morning Glow|Michael Jackson
-With a Child's Heart|Michael Jackson
-Too Young|Michael Jackson
-One Day in Your Life|Michael Jackson
-We're Almost There|Michael Jackson
-Take Me Back|Michael Jackson
-Just a Little Bit of You|Michael Jackson
-Dear Michael|Michael Jackson
-You Are There|Michael Jackson
-Dapper-Dan|Michael Jackson
-I'll Come Home to You|Michael Jackson
-We're Almost There|Michael Jackson
-Don't Stop 'Til You Get Enough|Michael Jackson
-Rock with You|Michael Jackson
-Workin' Day and Night|Michael Jackson
-Get on the Floor|Michael Jackson
-Off the Wall|Michael Jackson
-Girlfriend|Michael Jackson
-She's Out of My Life|Michael Jackson
-I Can't Help It|Michael Jackson
-It's the Falling in Love|Michael Jackson
-Burn This Disco Out|Michael Jackson
-Wanna Be Startin' Somethin'|Michael Jackson
-Baby Be Mine|Michael Jackson
-The Girl Is Mine|Michael Jackson
-Thriller|Michael Jackson
+let gameCategory="mjbruno",activeGameTrack=null,gameScore=0,spotifyToken=null,spotifyPlayer=null,spotifyDeviceId=null,gameRoundBusy=false;
+// Pega aquí el Client ID de tu aplicación de Spotify Developer Dashboard.
+const SPOTIFY_CLIENT_ID="9c76d2cbd5094b2b96dc9725aa8809b4";
+const SPOTIFY_REDIRECT_URI="https://neiraprox.github.io/DAYFLOW-2.0/";
+const SPOTIFY_SCOPES="streaming user-read-email user-read-private user-modify-playback-state user-read-playback-state";
+const builtInSongs={
+mjbruno:`Billie Jean|Michael Jackson
 Beat It|Michael Jackson
-Billie Jean|Michael Jackson
+Thriller|Michael Jackson
+Smooth Criminal|Michael Jackson
+Man in the Mirror|Michael Jackson
+The Way You Make Me Feel|Michael Jackson
+Bad|Michael Jackson
+Black or White|Michael Jackson
+Rock with You|Michael Jackson
+Don't Stop 'Til You Get Enough|Michael Jackson
 Human Nature|Michael Jackson
 P.Y.T. (Pretty Young Thing)|Michael Jackson
-The Lady in My Life|Michael Jackson
-Bad|Michael Jackson
-The Way You Make Me Feel|Michael Jackson
-Speed Demon|Michael Jackson
-Liberian Girl|Michael Jackson
-Just Good Friends|Michael Jackson
-Another Part of Me|Michael Jackson
-Man in the Mirror|Michael Jackson
-I Just Can't Stop Loving You|Michael Jackson
-Dirty Diana|Michael Jackson
-Smooth Criminal|Michael Jackson
-Leave Me Alone|Michael Jackson
-Jam|Michael Jackson
-Why You Wanna Trip on Me|Michael Jackson
-In the Closet|Michael Jackson
-She Drives Me Wild|Michael Jackson
+Wanna Be Startin' Somethin'|Michael Jackson
 Remember the Time|Michael Jackson
-Can't Let Her Get Away|Michael Jackson
+You Are Not Alone|Michael Jackson
+Earth Song|Michael Jackson
+They Don't Care About Us|Michael Jackson
 Heal the World|Michael Jackson
-Black or White|Michael Jackson
+Dirty Diana|Michael Jackson
+Another Part of Me|Michael Jackson
+Leave Me Alone|Michael Jackson
+Liberian Girl|Michael Jackson
+I Just Can't Stop Loving You|Michael Jackson
+Bad|Michael Jackson
 Who Is It|Michael Jackson
 Give In to Me|Michael Jackson
 Will You Be There|Michael Jackson
-Keep the Faith|Michael Jackson
-Gone Too Soon|Michael Jackson
-Dangerous|Michael Jackson
 Scream|Michael Jackson
-Grenade|Bruno Mars
-Just the Way You Are|Bruno Mars
-Our First Time|Bruno Mars
-Runaway Baby|Bruno Mars
-The Lazy Song|Bruno Mars
-Marry You|Bruno Mars
-Talking to the Moon|Bruno Mars
-Count on Me|Bruno Mars
-The Other Side|Bruno Mars
-Somewhere in Brooklyn|Bruno Mars
-Liquor Store Blues|Bruno Mars
-It Will Rain|Bruno Mars
-Young Girls|Bruno Mars
-Locked Out of Heaven|Bruno Mars
-Gorilla|Bruno Mars
-Treasure|Bruno Mars
-Moonshine|Bruno Mars
-When I Was Your Man|Bruno Mars
-Natalie|Bruno Mars
-Show Me|Bruno Mars
-Money Make Her Smile|Bruno Mars
-If I Knew|Bruno Mars
+You Rock My World|Michael Jackson
+Butterflies|Michael Jackson
+Rockin' Robin|Michael Jackson
+Ben|Michael Jackson
+Got to Be There|Michael Jackson
+I Wanna Be Where You Are|Michael Jackson
+Ain't No Sunshine|Michael Jackson
+With a Child's Heart|Michael Jackson
+Music and Me|Michael Jackson
+We're Almost There|Michael Jackson
+One Day in Your Life|Michael Jackson
+2 Bad|Michael Jackson
+Ghosts|Michael Jackson
+Is It Scary|Michael Jackson
+Stranger in Moscow|Michael Jackson
+Blood on the Dance Floor|Michael Jackson
+Invincible|Michael Jackson
+Break of Dawn|Michael Jackson
+Whatever Happens|Michael Jackson
+Speechless|Michael Jackson
+You Rock My World|Michael Jackson
+Off the Wall|Michael Jackson
+Get on the Floor|Michael Jackson
+She's Out of My Life|Michael Jackson
+Workin' Day and Night|Michael Jackson
+It's the Falling in Love|Michael Jackson
+Girlfriend|Michael Jackson
+The Girl Is Mine|Michael Jackson
+Wanna Be Startin' Somethin'|Michael Jackson
+Baby Be Mine|Michael Jackson
+The Lady in My Life|Michael Jackson
+Jam|Michael Jackson
+In the Closet|Michael Jackson
+She Drives Me Wild|Michael Jackson
+Why You Wanna Trip on Me|Michael Jackson
+Keep the Faith|Michael Jackson
+Will You Be There|Michael Jackson
+Don't Walk Away|Michael Jackson
+You Are My Life|Michael Jackson
+The Lost Children|Michael Jackson
+Cry|Michael Jackson
+Threatened|Michael Jackson
 24K Magic|Bruno Mars
-Chunky|Bruno Mars
-Perm|Bruno Mars
+Uptown Funk|Mark Ronson ft. Bruno Mars
+Just the Way You Are|Bruno Mars
+Grenade|Bruno Mars
+The Lazy Song|Bruno Mars
+When I Was Your Man|Bruno Mars
+Locked Out of Heaven|Bruno Mars
+Treasure|Bruno Mars
 That's What I Like|Bruno Mars
 Versace on the Floor|Bruno Mars
-Straight Up & Down|Bruno Mars
+Talking to the Moon|Bruno Mars
+Marry You|Bruno Mars
+Count on Me|Bruno Mars
+It Will Rain|Bruno Mars
+Finesse|Bruno Mars
+Chunky|Bruno Mars
+Perm|Bruno Mars
+Too Good to Say Goodbye|Bruno Mars
+Runaway Baby|Bruno Mars
+Natalie|Bruno Mars
+Young Girls|Bruno Mars
+Gorilla|Bruno Mars
+Moonshine|Bruno Mars
 Calling All My Lovelies|Bruno Mars
-Finesse|Bruno Mars`.trim(),
-others: `Jolene|Dolly Parton
+Please Me|Cardi B & Bruno Mars
+Leave the Door Open|Silk Sonic
+Skate|Silk Sonic
+Smokin Out the Window|Silk Sonic
+Fly As Me|Silk Sonic
+After Last Night|Silk Sonic`.trim(),
+others:`Jolene|Dolly Parton
 I Will Always Love You|Whitney Houston
-I Wanna Dance with Somebody|Whitney Houston
 Dancing Queen|ABBA
 Mamma Mia|ABBA
-Gimme! Gimme! Gimme!|ABBA
-Take a Chance on Me|ABBA
+Bohemian Rhapsody|Queen
+Don't Stop Me Now|Queen
+Another One Bites the Dust|Queen
+Imagine|John Lennon
+Hey Jude|The Beatles
+Let It Be|The Beatles
+Yesterday|The Beatles
+Wonderwall|Oasis
+Don't Look Back in Anger|Oasis
+Mr. Brightside|The Killers
+Somebody Told Me|The Killers
 Viva la Vida|Coldplay
 Yellow|Coldplay
 Fix You|Coldplay
-The Scientist|Coldplay
 A Sky Full of Stars|Coldplay
 Shape of You|Ed Sheeran
 Perfect|Ed Sheeran
@@ -460,105 +463,99 @@ Thinking Out Loud|Ed Sheeran
 Bad Habits|Ed Sheeran
 Blinding Lights|The Weeknd
 Save Your Tears|The Weeknd
-Can't Feel My Face|The Weeknd
 Starboy|The Weeknd
-Flowers|Miley Cyrus
+Can't Feel My Face|The Weeknd
 Wrecking Ball|Miley Cyrus
 Party in the U.S.A.|Miley Cyrus
-Houdini|Dua Lipa
-Levitating|Dua Lipa
-Don't Start Now|Dua Lipa
-New Rules|Dua Lipa
-Uptown Funk|Mark Ronson ft. Bruno Mars
 Rolling in the Deep|Adele
 Someone Like You|Adele
 Hello|Adele
 Set Fire to the Rain|Adele
-Skyfall|Adele
-Someone You Loved|Lewis Capaldi
-Before You Go|Lewis Capaldi
-Stay|The Kid LAROI & Justin Bieber
-Sorry|Justin Bieber
-Love Yourself|Justin Bieber
-Peaches|Justin Bieber
-Baby|Justin Bieber
+Poker Face|Lady Gaga
+Bad Romance|Lady Gaga
+Shallow|Lady Gaga & Bradley Cooper
+Born This Way|Lady Gaga
+Toxic|Britney Spears
+...Baby One More Time|Britney Spears
+Oops!... I Did It Again|Britney Spears
+Gimme More|Britney Spears
+Crazy in Love|Beyoncé ft. Jay-Z
+Halo|Beyoncé
+Single Ladies (Put a Ring on It)|Beyoncé
+Texas Hold 'Em|Beyoncé
+Umbrella|Rihanna ft. Jay-Z
+Diamonds|Rihanna
+We Found Love|Rihanna ft. Calvin Harris
+Stay|Rihanna ft. Mikky Ekko
+Levitating|Dua Lipa
+Don't Start Now|Dua Lipa
+New Rules|Dua Lipa
+Dance the Night|Dua Lipa
 As It Was|Harry Styles
 Watermelon Sugar|Harry Styles
 Sign of the Times|Harry Styles
-Late Night Talking|Harry Styles
-drivers license|Olivia Rodrigo
-good 4 u|Olivia Rodrigo
-vampire|Olivia Rodrigo
-traitor|Olivia Rodrigo
+Flowers|Miley Cyrus
+Shake It Off|Taylor Swift
+Blank Space|Taylor Swift
+Love Story|Taylor Swift
+Anti-Hero|Taylor Swift
+Cruel Summer|Taylor Swift
 Espresso|Sabrina Carpenter
 Please Please Please|Sabrina Carpenter
-Birds of a Feather|Billie Eilish
-Bad Guy|Billie Eilish
-Happier Than Ever|Billie Eilish
-Ocean Eyes|Billie Eilish
-Smells Like Teen Spirit|Nirvana
-Come As You Are|Nirvana
-Wonderwall|Oasis
-Don't Look Back in Anger|Oasis
-Bohemian Rhapsody|Queen
-Don't Stop Me Now|Queen
-Another One Bites the Dust|Queen
-We Will Rock You|Queen
-We Are the Champions|Queen
-Hotel California|Eagles
-Take It Easy|Eagles
-Dreams|Fleetwood Mac
-Go Your Own Way|Fleetwood Mac
-Everywhere|Fleetwood Mac
-Africa|Toto
-Rosanna|Toto
+Good Luck, Babe!|Chappell Roan
+Pink Pony Club|Chappell Roan
 Take On Me|a-ha
-The Sun Always Shines on T.V.|a-ha
+Africa|Toto
 Sweet Dreams (Are Made of This)|Eurythmics
+Everybody Wants to Rule the World|Tears for Fears
+Careless Whisper|George Michael
+Wake Me Up Before You Go-Go|Wham!
+Never Gonna Give You Up|Rick Astley
+I Wanna Dance with Somebody|Whitney Houston
 Girls Just Want to Have Fun|Cyndi Lauper
-Time After Time|Cyndi Lauper
 Like a Prayer|Madonna
 Material Girl|Madonna
-Vogue|Madonna
-Like a Virgin|Madonna
-...Baby One More Time|Britney Spears
-Toxic|Britney Spears
-Oops!... I Did It Again|Britney Spears
-Crazy|Gnarls Barkley
-Hey Ya!|OutKast
-Lose Yourself|Eminem
-Without Me|Eminem
-Stan|Eminem
-In the End|Linkin Park
-Numb|Linkin Park
-What I've Done|Linkin Park
+Livin' on a Prayer|Bon Jovi
+It's My Life|Bon Jovi
+Smells Like Teen Spirit|Nirvana
 Seven Nation Army|The White Stripes
-Mr. Brightside|The Killers
-Somebody Told Me|The Killers
-Use Somebody|Kings of Leon
-Sex on Fire|Kings of Leon
 Take Me to Church|Hozier
-Ho Hey|The Lumineers
 Riptide|Vance Joy
 I'm Yours|Jason Mraz
-Hey, Soul Sister|Train`.trim()
+Hey, Soul Sister|Train
+Lose Yourself|Eminem
+Without Me|Eminem
+In the End|Linkin Park
+Numb|Linkin Park
+Crazy|Gnarls Barkley
+Hey Ya!|OutKast
+Get Lucky|Daft Punk ft. Pharrell Williams
+Titanium|David Guetta ft. Sia
+Hips Don't Lie|Shakira ft. Wyclef Jean
+Whenever, Wherever|Shakira
+Despacito|Luis Fonsi ft. Daddy Yankee
+Tití Me Preguntó|Bad Bunny
+Gasolina|Daddy Yankee
+Danza Kuduro|Don Omar ft. Lucenzo
+Provenza|Karol G
+`.trim()
 };
-const songToTrack=(line,i,category)=>{const [title,artist]=line.split('|');return {id:`builtin-${category}-${i}`,category,title,artist,platform:'search',url:'',correct:title,wrong1:'',wrong2:'',wrong3:'',builtin:true}};
-function seedBuiltInSongs(){if(!data.gameBuiltInLoaded){const additions=[];for(const category of ['mjbruno','others'])builtInSongs[category].split('\n').forEach((line,i)=>additions.push(songToTrack(line,i,category)));data.gameTracks=[...additions,...data.gameTracks];data.gameBuiltInLoaded=true;save()}}
-seedBuiltInSongs();
-function renderGame(){
- const own=data.gameTracks.filter(t=>t.category===gameCategory);const label=gameCategory==="mjbruno"?"Michael Jackson y Bruno Mars":"Los demás";
- $("#gameCategoryTitle").textContent=label;$("#gameCount").textContent=own.length+" canciones";
- $("#gameTrackList").innerHTML=own.length?own.map(t=>`<div class="list-item"><div><div class="list-title">${escapeHTML(t.title)}</div><div class="list-sub">${escapeHTML(t.artist)}${t.builtin?" · Biblioteca DAYFLOW":" · Personal"}</div></div><div class="row"><button class="btn small" data-play-game="${t.id}">Jugar</button>${t.builtin?'':`<button class="icon-btn" title="Eliminar" data-delete-game="${t.id}">×</button>`}</div></div>`).join(""):'<div class="empty">No hay canciones en esta categoría.</div>';
- $("#gameSuggestions").innerHTML=`<p class="muted">Biblioteca precargada: ${own.length} canciones. Elige “Jugar” para escuchar una búsqueda de la canción y adivinar su título.</p>`;
-}
-function renderGamePlayer(t){activeGameTrack=t;const pool=data.gameTracks.filter(x=>x.category===gameCategory&&x.id!==t.id);const distractors=[...pool].sort(()=>Math.random()-.5).slice(0,3);const choices=[t,...distractors].sort(()=>Math.random()-.5);const correctIndex=choices.findIndex(x=>x.id===t.id);const query=encodeURIComponent(`${t.title} ${t.artist} official audio`);const media=`<div class="card" style="background:var(--surface);text-align:center"><p>Abre el audio y vuelve aquí para elegir el título.</p><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${query}">▶ Escuchar en YouTube</a><p class="tiny muted" style="margin-top:8px">Se abrirán resultados para esta canción; elige el audio oficial o del álbum.</p></div>`;
- const opts=choices.map((o,i)=>({v:o.title,i,correct:i===correctIndex}));
- activeGameTrack={...t,correctIndex};
- $("#gamePlayer").innerHTML=`<div class="row between"><div><div class="eyebrow">ADIVINA LA CANCIÓN</div><h3 style="margin:6px 0">¿Qué canción está sonando?</h3><p>Artista: ${escapeHTML(t.artist)}</p></div><span class="badge">Puntos: ${gameScore}</span></div><div style="margin:14px 0">${media}</div><p style="margin-bottom:12px">Escucha y selecciona el título correcto:</p><div class="grid" id="gameAnswerOptions">${opts.map(o=>`<button class="quiz-option" data-game-answer="${o.i}">${escapeHTML(o.v)}</button>`).join("")}</div><div id="gameFeedback"></div>`;
-}
-function youtubeId(url){try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1).split("/")[0];if(u.hostname.includes("youtube.com")){if(u.pathname==="/watch")return u.searchParams.get("v");const m=u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/);return m?m[1]:null}}catch{}return null}
-function spotifyId(url){try{const u=new URL(url);if(!u.hostname.includes("spotify.com"))return null;const m=u.pathname.match(/track\/([A-Za-z0-9]+)/);return m?m[1]:null}catch{return null}}
+function parseBuiltIn(category){return builtInSongs[category].split('\n').map((line,i)=>{const [title,artist]=line.split('|');return {id:`${category}-${i}`,category,title,artist,builtin:true}})}
+function gamePackage(){return parseBuiltIn(gameCategory)}
+function renderGame(){const n=gamePackage().length;$('#gameCount').textContent=n+' canciones';$('#gameCategoryTitle').textContent=gameCategory==='mjbruno'?'Michael Jackson + Bruno Mars':'Otros artistas';$('#gamePackageDescription').textContent=gameCategory==='mjbruno'?'70 canciones de Michael Jackson y 30 de Bruno Mars.':'100 canciones populares de distintos artistas y épocas.';$('#gameStart').disabled=!spotifyToken||!spotifyPlayer||!spotifyDeviceId;$('#gameScoreBadge').textContent='Puntos: '+gameScore}
+function randomize(a){return [...a].sort(()=>Math.random()-.5)}
+function base64url(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function spotifyLogin(){if(!SPOTIFY_CLIENT_ID||SPOTIFY_CLIENT_ID.startsWith('PEGA_')){toast('Primero configura el Client ID de Spotify en el código');return}const verifier=Array.from(crypto.getRandomValues(new Uint8Array(64)),b=>('0'+b.toString(16)).slice(-2)).join('');sessionStorage.setItem('spotify_pkce_verifier',verifier);const challenge=base64url(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)));const redirect=SPOTIFY_REDIRECT_URI;const params=new URLSearchParams({client_id:SPOTIFY_CLIENT_ID,response_type:'code',redirect_uri:redirect,code_challenge_method:'S256',code_challenge:challenge,scope:SPOTIFY_SCOPES});location.href='https://accounts.spotify.com/authorize?'+params.toString()}
+async function spotifyApi(path,options={}){const res=await fetch('https://api.spotify.com/v1/'+path,{...options,headers:{Authorization:'Bearer '+spotifyToken,'Content-Type':'application/json',...(options.headers||{})}});if(res.status===204)return null;const body=await res.json().catch(()=>({}));if(!res.ok)throw new Error(body.error?.message||'Error de Spotify');return body}
+async function handleSpotifyCallback(){const params=new URLSearchParams(location.search),code=params.get('code');if(!code)return;const verifier=sessionStorage.getItem('spotify_pkce_verifier');if(!verifier)return;try{const redirect=SPOTIFY_REDIRECT_URI;const body=new URLSearchParams({client_id:SPOTIFY_CLIENT_ID,grant_type:'authorization_code',code,redirect_uri:redirect,code_verifier:verifier});const res=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});const token=await res.json();if(!res.ok)throw new Error(token.error_description||'No se pudo iniciar sesión');spotifyToken=token.access_token;sessionStorage.setItem('dayflow_spotify_token',spotifyToken);history.replaceState({},document.title,SPOTIFY_REDIRECT_URI);sessionStorage.removeItem('spotify_pkce_verifier');await initSpotifyPlayer()}catch(err){$('#spotifyStatus').textContent=err.message}}
+async function initSpotifyPlayer(){if(!spotifyToken)return;$('#spotifyStatus').textContent='Sesión iniciada. Conectando reproductor…';if(!window.Spotify){const script=document.createElement('script');script.src='https://sdk.scdn.co/spotify-player.js';document.head.appendChild(script);window.onSpotifyWebPlaybackSDKReady=()=>createSpotifyPlayer()}else createSpotifyPlayer()}
+function createSpotifyPlayer(){if(spotifyPlayer)return;spotifyPlayer=new Spotify.Player({name:'DAYFLOW — Adivina la canción',getOAuthToken:cb=>cb(spotifyToken),volume:0.8});spotifyPlayer.addListener('ready',({device_id})=>{spotifyDeviceId=device_id;$('#spotifyStatus').textContent='Spotify conectado. ¡Ya puedes jugar!';$('#spotifyLogin').textContent='Spotify conectado';$('#gameStart').disabled=false});spotifyPlayer.addListener('not_ready',()=>{$('#spotifyStatus').textContent='El reproductor se desconectó. Vuelve a conectar Spotify.';$('#gameStart').disabled=true});spotifyPlayer.addListener('initialization_error',e=>$('#spotifyStatus').textContent=e.message);spotifyPlayer.addListener('authentication_error',e=>$('#spotifyStatus').textContent=e.message);spotifyPlayer.addListener('account_error',()=>$('#spotifyStatus').textContent='La reproducción directa necesita una cuenta Spotify Premium.');spotifyPlayer.connect()}
+async function spotifySearchTrack(track){const q=encodeURIComponent(`track:"${track.title}" artist:"${track.artist}"`);const data=await spotifyApi(`search?q=${q}&type=track&limit=10`);const tracks=data.tracks.items;const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');return tracks.find(t=>norm(t.name)===norm(track.title)&&t.artists.some(a=>norm(a.name)===norm(track.artist)))||tracks.find(t=>t.artists.some(a=>norm(a.name)===norm(track.artist)))||tracks[0]}
+async function startGameRound(){if(!spotifyToken||!spotifyDeviceId){toast('Conecta Spotify primero');return}if(gameRoundBusy)return;gameRoundBusy=true;$('#gameStart').disabled=true;$('#gamePlayer').innerHTML='<div class="empty">Preparando una canción aleatoria…</div>';try{const pack=gamePackage();const chosen=randomize(pack)[0];const choices=randomize([chosen,...randomize(pack.filter(x=>x.id!==chosen.id)).slice(0,3)]);const track=await spotifySearchTrack(chosen);if(!track)throw new Error('No se encontró esta canción en Spotify');await spotifyApi('me/player',{method:'PUT',body:JSON.stringify({device_ids:[spotifyDeviceId],play:true})}).catch(()=>{});await spotifyApi(`me/player/play?device_id=${spotifyDeviceId}`,{method:'PUT',body:JSON.stringify({uris:[track.uri]})});activeGameTrack={...chosen,spotifyUri:track.uri,correctIndex:choices.findIndex(x=>x.id===chosen.id)};$('#gamePlayer').innerHTML=`<div class="row between"><div><div class="eyebrow">CANCIÓN ANÓNIMA</div><h3 style="margin:6px 0">¿Cuál está sonando?</h3><p>Escucha con atención. No mostraremos el nombre ni el artista.</p></div><span class="badge">Ronda</span></div><div class="card" style="margin:14px 0;background:#f2f0e9;box-shadow:none;text-align:center"><div style="font-size:30px">🎧</div><strong>Reproduciendo en Spotify</strong><p class="tiny">El reproductor está oculto para que nadie vea la canción.</p><div class="row" style="justify-content:center;margin-top:12px"><button class="btn secondary" id="gamePause">Pausar</button><button class="btn secondary" id="gameResume">Continuar</button></div></div><p style="margin-bottom:10px">ADIVINA:</p><div class="grid" id="gameAnswerOptions">${choices.map((x,i)=>`<button class="quiz-option" data-game-answer="${i}">${escapeHTML(x.title)}</button>`).join('')}</div><div id="gameFeedback"></div>`;$('#gamePause').onclick=()=>spotifyPlayer?.pause();$('#gameResume').onclick=()=>spotifyPlayer?.resume()}catch(err){$('#gamePlayer').innerHTML=`<div class="feedback bad">${escapeHTML(err.message)}. Comprueba tu conexión y que Spotify Premium esté disponible.</div>`}finally{gameRoundBusy=false;$('#gameStart').disabled=false}}
+$('#spotifyLogin').addEventListener('click',spotifyLogin);$('#gameStart').addEventListener('click',startGameRound);$('#gameStop').addEventListener('click',()=>{spotifyPlayer?.pause();activeGameTrack=null;$('#gamePlayer').innerHTML='<div class="empty">Reproducción detenida. Pulsa Jugar para otra canción aleatoria.</div>'});
+$('#gameCategories').addEventListener('click',e=>{const b=e.target.closest('[data-game-category]');if(b){gameCategory=b.dataset.gameCategory;$('#gameCategories').querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));spotifyPlayer?.pause();activeGameTrack=null;$('#gamePlayer').innerHTML='<div class="empty">Pulsa Jugar para recibir una canción aleatoria y anónima.</div>';renderGame()}});
+document.addEventListener('click',e=>{const ans=e.target.closest('[data-game-answer]');if(ans&&activeGameTrack){const ok=+ans.dataset.gameAnswer===activeGameTrack.correctIndex;$('#gameAnswerOptions').querySelectorAll('button').forEach(b=>b.disabled=true);if(ok)gameScore++;$('#gameFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'¡Correcto! +1 punto.':'No era esa.'} La respuesta era: <strong>${escapeHTML(activeGameTrack.title)}</strong> — ${escapeHTML(activeGameTrack.artist)}.</div><button class="btn" id="nextGameRound" style="margin-top:12px">Siguiente canción</button>`;$('#gameScoreBadge').textContent='Puntos: '+gameScore;$('#nextGameRound').onclick=startGameRound}});
+(async()=>{if(SPOTIFY_CLIENT_ID&&!SPOTIFY_CLIENT_ID.startsWith('PEGA_')){spotifyToken=sessionStorage.getItem('dayflow_spotify_token');if(new URLSearchParams(location.search).has('code'))await handleSpotifyCallback();else if(spotifyToken)await initSpotifyPlayer()}})();
 function renderAll(){
   renderHome();renderSubjects();renderExams();renderSessions();renderCalendar();renderOther();renderGame();
   $("#studySubjectCount").textContent=data.subjects.length;$("#studyExamCount").textContent=data.exams.length;$("#studySessionCount").textContent=data.sessions.length;$("#studyGoalDisplay").textContent=data.goal;$("#studyGoal").value=data.goal;
