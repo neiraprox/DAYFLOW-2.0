@@ -79,10 +79,14 @@
     .routine-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.routine-card{border:1px solid var(--line);background:#fffefa;border-radius:14px;padding:16px;text-align:left;color:var(--ink)}.routine-card strong{display:block;margin-bottom:6px}.routine-card.selected{border-color:var(--accent);background:#f0f2ec}
     .exercise-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.timer{font-size:42px;font-weight:800;letter-spacing:-1px;text-align:center;margin:12px}.timer-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
     @media(max-width:650px){.routine-grid{grid-template-columns:1fr}}
+    .auth-gate{position:fixed;inset:0;z-index:1000;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
+    .auth-card{width:min(440px,100%);background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
+    .auth-card h1{font-size:30px}.auth-card form{display:grid;gap:13px;margin-top:20px}.auth-error{color:#a14d3f;font-size:12px;min-height:18px}.auth-switch{margin-top:16px;font-size:12px;color:var(--muted)}.auth-switch button{border:0;background:none;color:var(--ink);text-decoration:underline;cursor:pointer}
     .toast{position:fixed;bottom:22px;right:22px;background:#292824;color:white;padding:12px 17px;border-radius:12px;font-size:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
     @media(max-width:950px){.app{grid-template-columns:1fr}aside{position:sticky;top:0;z-index:5;padding:12px 15px;gap:10px}.brand{display:flex;align-items:center;gap:10px}.brand-name{font-size:19px}.brand-sub{display:none}.nav-label,.side-note{display:none}nav{display:flex;overflow-x:auto;padding-bottom:2px}.nav-btn{white-space:nowrap;padding:9px 11px;font-size:11px}.nav-btn .ico{font-size:14px}main{padding:23px 17px}.mobile-menu{display:block}}
     @media(max-width:650px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.topbar{margin-bottom:22px}.card{padding:16px}.section-head{margin-top:22px}}
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="app">
@@ -100,6 +104,7 @@
         <button class="nav-btn" data-view="finance"><span class="ico">＄</span>Finanzas</button>
         <button class="nav-btn" data-view="habits"><span class="ico">↻</span>Hábitos</button>
         <button class="nav-btn" data-view="progress"><span class="ico">⌁</span>Progreso</button>
+        <button class="nav-btn" data-view="community"><span class="ico">◎</span>Comunidad</button>
         <button class="nav-btn" data-view="settings"><span class="ico">⚙</span>Configuración</button>
       </nav>
     </div>
@@ -109,7 +114,7 @@
   <main>
     <header class="topbar">
       <div><div class="eyebrow" id="dateLabel">TU ESPACIO PERSONAL</div><h1 id="pageTitle">Un día a tu manera.</h1><p id="pageSubtitle">Todo lo que necesitas, en un solo lugar.</p></div>
-      <div class="row"><div class="avatar" id="avatar">A</div></div>
+      <div class="row"><div class="avatar" id="avatar">A</div><button class="btn secondary small" id="signOutBtn" type="button">Salir</button></div>
     </header>
 
     <section class="view active" id="view-home">
@@ -197,7 +202,7 @@
         <div class="row between"><div><h3>Conectar Spotify</h3><p id="spotifyStatus">Inicia sesión para reproducir las canciones directamente.</p></div><button class="btn" id="spotifyLogin">Iniciar sesión en Spotify</button></div>
         <div class="tiny muted" style="margin-top:10px">La reproducción directa requiere Spotify Premium y que el Client ID de tu aplicación esté configurado en el código.</div>
       </div>
-      <div class="tabs" id="gameCategories"><button class="tab active" data-game-category="mjbruno">Michael Jackson + Bruno Mars (100)</button><button class="tab" data-game-category="others">Otros artistas (100)</button></div>
+      <div class="tabs" id="gameCategories"><button class="tab active" data-game-category="mjbruno">Michael Jackson + Bruno Mars (100)</button></div>
       <div class="card"><div class="row between"><div><h3 id="gameCategoryTitle">Michael Jackson + Bruno Mars</h3><p id="gamePackageDescription">70 canciones populares de Michael Jackson y 30 de Bruno Mars.</p></div><span class="badge" id="gameCount">100 canciones</span></div>
         <div class="row" style="margin-top:14px;flex-wrap:wrap"><button class="btn" id="gameStart" disabled>Jugar paquete aleatorio</button><button class="btn secondary" id="gameStop" disabled>Detener</button><span class="badge" id="gameScoreBadge">Puntos: 0</span></div>
         <div id="gamePlayer" style="margin-top:18px"><div class="empty">Conecta Spotify y pulsa “Jugar paquete aleatorio”.</div></div>
@@ -215,15 +220,23 @@
     </section>
     <section class="view" id="view-habits"><div class="section-head"><div><h2>Hábitos</h2><p>Pequeños pasos, constancia real.</p></div></div><div class="card"><h3>Hábitos comunes</h3><p>Agrega solo los que te sirvan. No tienes que hacerlos todos.</p><div id="habitPresets" class="list" style="margin-top:12px"></div></div><div class="card" style="margin-top:16px"><h3>Mis hábitos</h3><div id="habitList"></div><form id="habitForm" class="row" style="margin-top:12px"><input id="habitName" placeholder="Añadir un hábito..." required><button class="btn">+</button></form></div></section>
     <section class="view" id="view-progress"><div class="section-head"><div><h2>Mi progreso</h2><p>Una mirada a tus actividades y objetivos.</p></div></div><div class="grid stats"><div class="card"><div class="stat-label">Tareas completadas</div><div class="stat-number" id="progressDone">0</div></div><div class="card"><div class="stat-label">Materias registradas</div><div class="stat-number" id="progressSubjects">0</div></div><div class="card"><div class="stat-label">Sesiones realizadas</div><div class="stat-number" id="progressSessions">0</div></div><div class="card"><div class="stat-label">Hábitos</div><div class="stat-number" id="progressHabits">0</div></div></div><div class="card"><h3>Tu avance diario</h3><div class="stat-number" id="progressPercent">0%</div><div class="progress"><span id="progressBar" style="width:0%"></span></div></div></section>
-    <section class="view" id="view-settings"><div class="section-head"><div><h2>Configuración</h2><p>Adapta DAYFLOW a tu rutina.</p></div></div><div class="card"><form id="settingsForm" class="grid"><label>Tu nombre<input id="userName" placeholder="¿Cómo te llamas?"></label><div class="form-grid"><label>Hora de despertar<input id="wakeTime" type="time" value="07:00"></label><label>Hora de dormir<input id="sleepTime" type="time" value="22:30"></label></div><label>Ocupación<select id="occupation"><option>Estudiante</option><option>Universitario/a</option><option>Trabajador/a</option><option>Trabajo y estudio</option><option>Otra</option></select></label><button class="btn">Guardar preferencias</button></form><p style="margin-top:15px">Los datos de esta demo se guardan localmente en este navegador. No se sincronizan entre dispositivos.</p></div></section>
+    <section class="view" id="view-community"><div class="section-head"><div><h2>Comunidad DAYFLOW</h2><p>Descubre a otras personas que usan la aplicación.</p></div><button class="btn secondary" id="refreshCommunity">Actualizar</button></div><div class="card"><div id="communityStatus" class="tiny muted">Cargando comunidad…</div><div id="communityList" class="list" style="margin-top:12px"></div></div></section>
+    <section class="view" id="view-settings"><div class="section-head"><div><h2>Configuración</h2><p>Adapta DAYFLOW a tu rutina.</p></div></div><div class="card"><form id="settingsForm" class="grid"><label>Tu nombre<input id="userName" placeholder="¿Cómo te llamas?"></label><div class="form-grid"><label>Hora de despertar<input id="wakeTime" type="time" value="07:00"></label><label>Hora de dormir<input id="sleepTime" type="time" value="22:30"></label></div><label>Ocupación<select id="occupation"><option>Estudiante</option><option>Universitario/a</option><option>Trabajador/a</option><option>Trabajo y estudio</option><option>Otra</option></select></label><button class="btn">Guardar preferencias</button></form><p style="margin-top:15px">Tus datos personales de DAYFLOW se guardan en este dispositivo y quedan separados por cuenta. La comunidad usa solo tu nombre de usuario.</p></div></section>
   </main>
 </div>
+<div class="auth-gate" id="authGate"><div class="auth-card"><div class="eyebrow">TU ESPACIO PERSONAL</div><h1>DAYFLOW</h1><p id="authIntro">Inicia sesión o crea tu cuenta para entrar a tu espacio.</p><div class="tabs"><button class="tab active" id="loginTab" type="button">Iniciar sesión</button><button class="tab" id="registerTab" type="button">Crear cuenta</button></div><form id="authForm"><label>Correo electrónico<input id="authEmail" type="email" autocomplete="email" required placeholder="tu@correo.com"></label><label>Contraseña<input id="authPassword" type="password" minlength="8" autocomplete="current-password" required placeholder="Mínimo 8 caracteres"></label><label id="usernameField" hidden>Nombre de usuario<input id="authUsername" maxlength="24" autocomplete="username" placeholder="Como te verán los demás"></label><button class="btn" id="authSubmit" type="submit">Entrar a DAYFLOW</button><div class="auth-error" id="authError" role="alert"></div></form><div class="auth-switch">Tu correo no será visible en la comunidad. <button type="button" id="forgotPassword">¿Olvidaste tu contraseña?</button></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const today=()=>new Date().toISOString().slice(0,10);
+
+const SUPABASE_URL="https://vnvlffozoeohmtqtxurz.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_iu5FZNH6A_VtAOiwORosjQ_9wcqcjqh";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+let currentUser=null,currentProfile=null,authMode="login";
+
 const defaultData={
   name:"Alex",wake:"07:00",sleep:"22:30",occupation:"Estudiante",goal:120,
   tasks:[{name:"Revisar agenda",done:false},{name:"Organizar prioridades",done:false}],
@@ -240,7 +253,7 @@ const defaultData={
 const DEVICE_KEY='dayflow-device-id';
 let deviceId=localStorage.getItem(DEVICE_KEY);
 if(!deviceId){deviceId=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem(DEVICE_KEY,deviceId)}
-const DATA_KEY='dayflow-data:'+deviceId;
+let DATA_KEY='dayflow-data:'+deviceId;
 let data;
 try{const stored=localStorage.getItem(DATA_KEY)??localStorage.getItem('dayflow-data');data={...defaultData,...JSON.parse(stored||'{}')}}catch{data={...defaultData}}
 data.financeGoals=data.financeGoals||[];data.activities=data.activities||[];data.tasks=data.tasks||[];data.gameTracks=data.gameTracks||[];
@@ -377,8 +390,8 @@ Provenza|Karol G
 `.trim()
 };
 function parseBuiltIn(category){return builtInSongs[category].split('\n').map((line,i)=>{const [title,artist]=line.split('|');return {id:`${category}-${i}`,category,title,artist,builtin:true}})}
-function gamePackage(){return parseBuiltIn(gameCategory)}
-function renderGame(){const n=gamePackage().length;$('#gameCount').textContent=n+' canciones';$('#gameCategoryTitle').textContent=gameCategory==='mjbruno'?'Michael Jackson + Bruno Mars':'Otros artistas';$('#gamePackageDescription').textContent=gameCategory==='mjbruno'?'70 canciones de Michael Jackson y 30 de Bruno Mars.':'100 canciones populares de distintos artistas y épocas.';$('#gameStart').disabled=!spotifyToken||!spotifyReady||!spotifyDeviceId;$('#gameScoreBadge').textContent='Puntos: '+gameScore}
+function gamePackage(){gameCategory='mjbruno';return parseBuiltIn('mjbruno')}
+function renderGame(){const n=gamePackage().length;$('#gameCount').textContent=n+' canciones';$('#gameCategoryTitle').textContent='Michael Jackson + Bruno Mars';$('#gamePackageDescription').textContent='70 canciones populares de Michael Jackson y 30 de Bruno Mars.';$('#gameStart').disabled=!spotifyToken||!spotifyReady||!spotifyDeviceId;$('#gameScoreBadge').textContent='Puntos: '+gameScore}
 function randomize(a){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
 function nextRandomSong(pack){if(gameDeckCategory!==gameCategory||gameDeck.length===0){gameDeck=randomize(pack);gameDeckCategory=gameCategory}return gameDeck.pop()}
 function base64url(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
@@ -455,6 +468,20 @@ $("#habitForm").addEventListener("submit",e=>{e.preventDefault();data.habits.pus
 $("#settingsForm").addEventListener("submit",e=>{e.preventDefault();data.name=$("#userName").value.trim()||"Alex";data.wake=$("#wakeTime").value;data.sleep=$("#sleepTime").value;data.occupation=$("#occupation").value;save();toast("Preferencias guardadas")});
 $("#addCalendarBtn").addEventListener("click",()=>{showView("studies");setStudyTab("sessions");toast("Puedes añadir sesiones desde Estudios")});
 $("#sessionDate").value=today();
+
+function setAuthMode(mode){authMode=mode;const reg=mode==='register';$('#loginTab').classList.toggle('active',!reg);$('#registerTab').classList.toggle('active',reg);$('#usernameField').hidden=!reg;$('#authPassword').autocomplete=reg?'new-password':'current-password';$('#authSubmit').textContent=reg?'Crear cuenta':'Entrar a DAYFLOW';$('#authIntro').textContent=reg?'Crea tu cuenta y elige cómo aparecerás en la comunidad.':'Inicia sesión para entrar a tu espacio personal.';$('#authError').textContent=''}
+function showAuthError(message){$('#authError').textContent=message}
+async function loadProfile(user){const {data:profile,error}=await supabaseClient.from('profiles').select('id,username,created_at').eq('id',user.id).maybeSingle();if(error)throw error;return profile}
+async function finishLogin(user,usernameHint=''){currentUser=user;let profile=await loadProfile(user);if(!profile&&usernameHint){const {data,error}=await supabaseClient.from('profiles').insert({id:user.id,username:usernameHint}).select().single();if(error)throw error;profile=data}if(!profile){$('#authGate').style.display='grid';setAuthMode('register');showAuthError('Tu cuenta existe, pero falta crear tu nombre de usuario. Completa el registro de perfil.');return}currentProfile=profile;DATA_KEY='dayflow-data:user:'+user.id;try{const saved=localStorage.getItem(DATA_KEY);if(saved)data={...defaultData,...JSON.parse(saved)};else{const deviceSaved=localStorage.getItem('dayflow-data:'+deviceId);if(deviceSaved){data={...defaultData,...JSON.parse(deviceSaved)};localStorage.setItem(DATA_KEY,JSON.stringify(data))}}}catch{}$('#authGate').style.display='none';$('#helloName').textContent=data.name||profile.username;$('#avatar').textContent=(profile.username||'D').charAt(0).toUpperCase();$('#signOutBtn').style.display='inline-block';renderAll();renderMealPlan();renderGame();bootAuth();}
+async function bootAuth(){try{const {data:{session},error}=await supabaseClient.auth.getSession();if(error)throw error;if(session){await finishLogin(session.user);return}$('#authGate').style.display='grid';$('#signOutBtn').style.display='none'}catch(e){showAuthError('No se pudo comprobar la sesión: '+e.message)}}
+$('#loginTab').addEventListener('click',()=>setAuthMode('login'));$('#registerTab').addEventListener('click',()=>setAuthMode('register'));
+$('#authForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('#authEmail').value.trim(),password=$('#authPassword').value,username=$('#authUsername').value.trim();$('#authSubmit').disabled=true;showAuthError('Procesando…');try{if(authMode==='register'){if(!/^[a-zA-Z0-9_.]{3,24}$/.test(username))throw new Error('El nombre debe tener 3–24 caracteres: letras, números, punto o guion bajo.');const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{username}}});if(error)throw error;if(!data.session){showAuthError('Cuenta creada. Revisa tu correo para confirmar la dirección y luego inicia sesión.');return}await finishLogin(data.user,username);toast('¡Bienvenido a DAYFLOW!')}else{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;await finishLogin(data.user);toast('Sesión iniciada')}}catch(err){showAuthError(err.message||'No se pudo completar la operación.')}finally{$('#authSubmit').disabled=false}});
+$('#forgotPassword').addEventListener('click',async()=>{const email=$('#authEmail').value.trim();if(!email){showAuthError('Escribe tu correo primero.');return}try{const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;showAuthError('Te enviamos un enlace para restablecer la contraseña.')}catch(e){showAuthError(e.message)}});
+$('#signOutBtn').addEventListener('click',async()=>{await supabaseClient.auth.signOut();currentUser=null;currentProfile=null;$('#authGate').style.display='grid';setAuthMode('login');$('#signOutBtn').style.display='none'});
+supabaseClient.auth.onAuthStateChange(async(event,session)=>{if(event==='SIGNED_IN'&&session&&!currentUser){try{await finishLogin(session.user)}catch(e){showAuthError(e.message)}}if(event==='SIGNED_OUT'){currentUser=null;currentProfile=null;$('#authGate').style.display='grid'}});
+async function loadCommunity(){if(!currentUser)return;$('#communityStatus').textContent='Cargando perfiles…';try{const {data,error}=await supabaseClient.from('profiles').select('id,username,created_at').neq('id',currentUser.id).order('created_at',{ascending:false}).limit(50);if(error)throw error;$('#communityList').innerHTML=data.length?data.map(p=>`<div class="list-item"><div class="row"><div class="avatar">${escapeHTML((p.username||'?').charAt(0).toUpperCase())}</div><div><div class="list-title">@${escapeHTML(p.username)}</div><div class="list-sub">Usuario de DAYFLOW</div></div></div></div>`).join(''):'<div class="empty">Todavía no hay otros perfiles. ¡Puedes invitar a tus amigos!</div>';$('#communityStatus').textContent=data.length+' perfiles encontrados.'}catch(e){$('#communityStatus').textContent='No se pudo cargar la comunidad: '+e.message}}
+$('#refreshCommunity').addEventListener('click',loadCommunity);$('#navigation').addEventListener('click',e=>{if(e.target.closest('[data-view="community"]'))loadCommunity()});
+
 renderAll();renderMealPlan();renderGame();
 </script>
 </body>
