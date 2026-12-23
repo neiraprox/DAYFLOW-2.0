@@ -16,9 +16,6 @@
     button,input,select,textarea{font:inherit}
     button{cursor:pointer}
     .app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
-    .name-gate{position:fixed;inset:0;z-index:9999;background:rgba(25,24,21,.72);display:none;place-items:center;padding:20px}
-    .name-gate.show{display:grid;background:var(--bg);}.name-box{width:min(100%,460px);background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(26px,6vw,42px);box-shadow:var(--shadow)}
-    .name-box h2{font-size:24px;margin:8px 0}.name-box p{margin-bottom:18px}.name-box input{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;margin-bottom:12px}
     aside{background:#292824;color:#f4f1ea;padding:28px 18px;display:flex;flex-direction:column;gap:28px}
     .brand{padding:0 12px}.brand-name{font-size:25px;font-weight:800;letter-spacing:2px}.brand-sub{font-size:10px;color:#bdb8ad;letter-spacing:2px;margin-top:4px}
     .nav-label{font-size:10px;letter-spacing:1.7px;color:#918d83;padding:0 12px;margin-bottom:8px}
@@ -118,7 +115,7 @@
     <section class="view active" id="view-home">
       <div class="card" style="background:var(--dark);color:#f4f1ea;border:0">
         <div class="eyebrow" style="color:#bdb8ad">BIENVENIDO A DAYFLOW</div>
-        <h2 style="font-size:25px;margin:9px 0;color:white">Hola, <span id="helloName">—</span>.</h2>
+        <h2 style="font-size:25px;margin:9px 0;color:white">Hola, <span id="helloName">Alex</span>.</h2>
         <p style="color:#d0cbc1">Organiza tus prioridades y deja espacio para lo que importa.</p>
       </div>
       <div class="grid stats">
@@ -221,16 +218,6 @@
     <section class="view" id="view-settings"><div class="section-head"><div><h2>Configuración</h2><p>Adapta DAYFLOW a tu rutina.</p></div></div><div class="card"><form id="settingsForm" class="grid"><label>Tu nombre<input id="userName" placeholder="¿Cómo te llamas?"></label><div class="form-grid"><label>Hora de despertar<input id="wakeTime" type="time" value="07:00"></label><label>Hora de dormir<input id="sleepTime" type="time" value="22:30"></label></div><label>Ocupación<select id="occupation"><option>Estudiante</option><option>Universitario/a</option><option>Trabajador/a</option><option>Trabajo y estudio</option><option>Otra</option></select></label><button class="btn">Guardar preferencias</button></form><p style="margin-top:15px">Tus datos de DAYFLOW se guardan en este dispositivo y solo tú puedes acceder desde este navegador.</p></div></section>
   </main>
 </div>
-<div class="name-gate" id="nameGate" role="dialog" aria-modal="true" aria-labelledby="nameGateTitle">
-  <form class="name-box" id="nameGateForm">
-    <div class="brand-name" style="font-size:22px;letter-spacing:2px;margin-bottom:26px">DAYFLOW</div>
-    <div class="eyebrow">TU ESPACIO PERSONAL</div>
-    <h2 id="nameGateTitle">¡Empecemos por tu nombre!</h2>
-    <p>¿Cómo quieres que te llamemos? Lo usaremos para adaptar tu espacio y saludarte cada vez que abras DAYFLOW.</p>
-    <input id="firstNameInput" type="text" maxlength="32" placeholder="Tu nombre" autocomplete="given-name" required>
-    <button class="btn" type="submit" style="width:100%">Continuar</button>
-  </form>
-</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -239,7 +226,7 @@ const $$=s=>[...document.querySelectorAll(s)];
 const today=()=>new Date().toISOString().slice(0,10);
 
 const defaultData={
-  name:"",wake:"07:00",sleep:"22:30",occupation:"Estudiante",goal:120,
+  name:"Alex",wake:"07:00",sleep:"22:30",occupation:"Estudiante",goal:120,
   tasks:[{name:"Revisar agenda",done:false},{name:"Organizar prioridades",done:false}],
   subjects:[
     {id:1,name:"Matemáticas",teacher:"",topics:[]},
@@ -258,7 +245,6 @@ let DATA_KEY='dayflow-data:'+deviceId;
 let data;
 try{const stored=localStorage.getItem(DATA_KEY)??localStorage.getItem('dayflow-data');data={...defaultData,...JSON.parse(stored||'{}')}}catch{data={...defaultData}}
 data.financeGoals=data.financeGoals||[];data.activities=data.activities||[];data.tasks=data.tasks||[];data.gameTracks=data.gameTracks||[];
-if(data.name==="Alex") data.name="";
 function save(){localStorage.setItem(DATA_KEY,JSON.stringify(data));renderAll()}
 function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2300)}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -467,31 +453,13 @@ $("#newQuote").addEventListener("click",()=>{$("#spendingQuote").textContent=quo
 $("#navigation").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(b&&b.dataset.view==="activity"){selectedRoutine=null;renderRoutine()}});
 document.addEventListener("click",e=>{const r=e.target.closest("[data-routine]");if(r){stopTimer();selectedRoutine=r.dataset.routine;exerciseIndex=0;timerSeconds=0;renderRoutine()}});
 $("#habitForm").addEventListener("submit",e=>{e.preventDefault();data.habits.push({name:$("#habitName").value.trim(),done:false});e.target.reset();save()});
-$("#settingsForm").addEventListener("submit",e=>{e.preventDefault();const updatedName=$("#userName").value.trim();if(!updatedName){toast("Escribe un nombre para continuar");$("#userName").focus();return}data.name=updatedName;data.wake=$("#wakeTime").value;data.sleep=$("#sleepTime").value;data.occupation=$("#occupation").value;save();toast("Preferencias guardadas")});
+$("#settingsForm").addEventListener("submit",e=>{e.preventDefault();data.name=$("#userName").value.trim()||"Alex";data.wake=$("#wakeTime").value;data.sleep=$("#sleepTime").value;data.occupation=$("#occupation").value;save();toast("Preferencias guardadas")});
 $("#addCalendarBtn").addEventListener("click",()=>{showView("studies");setStudyTab("sessions");toast("Puedes añadir sesiones desde Estudios")});
 $("#sessionDate").value=today();
 
 
 
 renderAll();renderMealPlan();renderGame();
-const nameGate=$("#nameGate");
-if(!data.name || !data.name.trim()){
-  $("#helloName").textContent="—";
-  $("#avatar").textContent="—";
-  nameGate.classList.add("show");
-  setTimeout(()=>$("#firstNameInput").focus(),100);
-}
-$("#nameGateForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const chosen=$("#firstNameInput").value.trim();
-  if(!chosen){$("#firstNameInput").focus();return}
-  data.name=chosen;
-  localStorage.setItem(DATA_KEY,JSON.stringify(data));
-  $("#userName").value=chosen;
-  nameGate.classList.remove("show");
-  renderAll();
-  toast("¡Bienvenido a DAYFLOW!");
-});
 </script>
 </body>
 </html>
