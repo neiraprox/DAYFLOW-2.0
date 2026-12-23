@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f1ea">
+  <title>DAYFLOW — Your life, organized around you</title>
+  <style>
+    :root{
+      --bg:#f4f1ea;--paper:#fffefa;--ink:#292824;--muted:#817d73;
+      --line:#e7e2d8;--accent:#78836c;--accent-soft:#e8ece3;
+      --dark:#292824;--shadow:0 10px 30px rgba(48,43,34,.06);--radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+    aside{background:#292824;color:#f4f1ea;padding:28px 18px;display:flex;flex-direction:column;gap:28px}
+    .brand{padding:0 12px}.brand-name{font-size:25px;font-weight:800;letter-spacing:2px}.brand-sub{font-size:10px;color:#bdb8ad;letter-spacing:2px;margin-top:4px}
+    .nav-label{font-size:10px;letter-spacing:1.7px;color:#918d83;padding:0 12px;margin-bottom:8px}
+    nav{display:grid;gap:5px}
+    .nav-btn{border:0;background:transparent;color:#c9c5bc;text-align:left;padding:12px;border-radius:12px;display:flex;align-items:center;gap:12px;font-size:13px}
+    .nav-btn:hover,.nav-btn.active{background:#414039;color:#fff}
+    .nav-btn .ico{width:20px;text-align:center;font-size:16px}
+    .side-note{margin-top:auto;background:#38372f;border-radius:15px;padding:15px;color:#d6d1c7;font-size:12px;line-height:1.6}
+    main{padding:30px clamp(18px,4vw,54px);max-width:1500px;width:100%;margin:auto}
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}
+    .eyebrow{font-size:10px;letter-spacing:1.7px;color:var(--muted);text-transform:uppercase}
+    h1{font-size:clamp(27px,4vw,38px);letter-spacing:-1.4px;margin:7px 0 5px}
+    h2{font-size:21px;letter-spacing:-.5px;margin:0 0 6px}
+    h3{font-size:15px;margin:0 0 12px}
+    p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+    .avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e5e0d5;font-weight:700}
+    .view{display:none}.view.active{display:block}
+    .grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+    .stat-label{font-size:12px;color:var(--muted)}.stat-number{font-size:30px;font-weight:750;letter-spacing:-1px;margin:8px 0 3px}
+    .stat-foot{font-size:11px;color:var(--muted)}
+    .two-col{grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr)}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 14px}
+    .section-head p{font-size:12px}
+    .btn{border:1px solid transparent;border-radius:11px;padding:10px 14px;font-size:12px;font-weight:650;background:var(--dark);color:white}
+    .btn:hover{opacity:.88}.btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+    .btn.soft{background:var(--accent-soft);color:#4e5a45}.btn.small{padding:7px 10px;font-size:11px}
+    .row{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}
+    .muted{color:var(--muted)}.tiny{font-size:11px}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}
+    .progress{height:8px;border-radius:20px;background:#ece8df;overflow:hidden}.progress>span{display:block;height:100%;background:var(--accent);border-radius:20px}
+    .task{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}.task:last-child{border:0}
+    .task input{accent-color:var(--accent);width:16px;height:16px}.task.done .task-name{text-decoration:line-through;color:#aaa69d}
+    .dot{width:10px;height:10px;border-radius:50%;flex:none}
+    .subject-card{display:flex;justify-content:space-between;gap:12px;align-items:center}
+    .subject-name{font-weight:700;font-size:14px}.subject-meta{font-size:11px;color:var(--muted);margin-top:5px}
+    .badge{font-size:10px;padding:5px 8px;border-radius:30px;background:#efede7;color:#6e6a60;white-space:nowrap}
+    .badge.high{background:#f4e8df;color:#976344}.badge.medium{background:#f2efdf;color:#8c7c43}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    label{display:grid;gap:6px;font-size:11px;color:var(--muted)}
+    input,select,textarea{width:100%;border:1px solid var(--line);background:#fffefa;border-radius:10px;padding:11px 12px;color:var(--ink);outline:none;font-size:13px}
+    input:focus,select:focus,textarea:focus{border-color:#9aa48f;box-shadow:0 0 0 3px #78836c18}
+    .form-actions{display:flex;gap:8px;margin-top:13px}
+    .list{display:grid;gap:10px}
+    .list-item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .list-title{font-size:13px;font-weight:700}.list-sub{font-size:11px;color:var(--muted);margin-top:5px}
+    .icon-btn{border:0;background:transparent;color:#a19b90;font-size:17px;padding:5px}
+    .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}
+    .tab{border:1px solid var(--line);background:transparent;border-radius:30px;padding:8px 13px;font-size:11px;color:var(--muted)}
+    .tab.active{background:var(--dark);border-color:var(--dark);color:white}
+    .topic{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fffefa;margin-top:8px}
+    .topic-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;font-weight:650}
+    .quiz-option{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fffefa;padding:12px;border-radius:10px;margin-top:8px;font-size:12px}
+    .quiz-option.selected{border-color:#78836c;background:#eef0e9}
+    .feedback{padding:12px;border-radius:10px;margin-top:12px;font-size:12px;line-height:1.5}
+    .feedback.good{background:#e8eee4;color:#46543f}.feedback.bad{background:#f3e8e2;color:#805b4b}
+    .calendar-item{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+    .calendar-time{font-size:11px;color:var(--muted)}.calendar-title{font-size:12px;font-weight:650}
+    .mobile-menu{display:none}
+    .task-actions{margin-left:auto;display:flex;gap:2px}.task-actions button{border:0;background:transparent;color:#928d82;padding:4px 7px;border-radius:7px;font-size:12px}.task-actions button:hover{background:#efede7}
+    .finance-total{font-size:32px;font-weight:800;letter-spacing:-1px;margin:8px 0}.quote{background:#f0f1eb;border-left:3px solid var(--accent);padding:15px;border-radius:10px;font-size:13px;line-height:1.6;color:#555d4e}
+    .routine-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.routine-card{border:1px solid var(--line);background:#fffefa;border-radius:14px;padding:16px;text-align:left;color:var(--ink)}.routine-card strong{display:block;margin-bottom:6px}.routine-card.selected{border-color:var(--accent);background:#f0f2ec}
+    .exercise-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.timer{font-size:42px;font-weight:800;letter-spacing:-1px;text-align:center;margin:12px}.timer-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+    @media(max-width:650px){.routine-grid{grid-template-columns:1fr}}
+    .toast{position:fixed;bottom:22px;right:22px;background:#292824;color:white;padding:12px 17px;border-radius:12px;font-size:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+    @media(max-width:950px){.app{grid-template-columns:1fr}aside{position:sticky;top:0;z-index:5;padding:12px 15px;gap:10px}.brand{display:flex;align-items:center;gap:10px}.brand-name{font-size:19px}.brand-sub{display:none}.nav-label,.side-note{display:none}nav{display:flex;overflow-x:auto;padding-bottom:2px}.nav-btn{white-space:nowrap;padding:9px 11px;font-size:11px}.nav-btn .ico{font-size:14px}main{padding:23px 17px}.mobile-menu{display:block}}
+    @media(max-width:650px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.topbar{margin-bottom:22px}.card{padding:16px}.section-head{margin-top:22px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="brand-name">DAYFLOW</div><div class="brand-sub">YOUR PERSONAL PLANNER</div></div>
+    <div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav id="navigation">
+        <button class="nav-btn active" data-view="home"><span class="ico">⌂</span>Inicio</button>
+        <button class="nav-btn" data-view="calendar"><span class="ico">▦</span>Mi calendario</button>
+        <button class="nav-btn" data-view="studies"><span class="ico">▤</span>Estudios</button>
+        <button class="nav-btn" data-view="games"><span class="ico">🎮</span>Juegos</button>
+        <button class="nav-btn" data-view="meals"><span class="ico">◒</span>Alimentación</button>
+        <button class="nav-btn" data-view="activity"><span class="ico">⌁</span>Actividad</button>
+        <button class="nav-btn" data-view="finance"><span class="ico">＄</span>Finanzas</button>
+        <button class="nav-btn" data-view="habits"><span class="ico">↻</span>Hábitos</button>
+        <button class="nav-btn" data-view="progress"><span class="ico">⌁</span>Progreso</button>
+        <button class="nav-btn" data-view="settings"><span class="ico">⚙</span>Configuración</button>
+      </nav>
+    </div>
+    <div class="side-note">Un espacio para organizar tus responsabilidades, cuidar tu tiempo y avanzar a tu ritmo.</div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div><div class="eyebrow" id="dateLabel">TU ESPACIO PERSONAL</div><h1 id="pageTitle">Un día a tu manera.</h1><p id="pageSubtitle">Todo lo que necesitas, en un solo lugar.</p></div>
+      <div class="row"><div class="avatar" id="avatar">A</div></div>
+    </header>
+
+    <section class="view active" id="view-home">
+      <div class="card" style="background:var(--dark);color:#f4f1ea;border:0">
+        <div class="eyebrow" style="color:#bdb8ad">BIENVENIDO A DAYFLOW</div>
+        <h2 style="font-size:25px;margin:9px 0;color:white">Hola, <span id="helloName">Alex</span>.</h2>
+        <p style="color:#d0cbc1">Organiza tus prioridades y deja espacio para lo que importa.</p>
+      </div>
+      <div class="grid stats">
+        <div class="card"><div class="stat-label">Tareas de hoy</div><div class="stat-number" id="statTasks">0</div><div class="stat-foot">Actividades registradas</div></div>
+        <div class="card"><div class="stat-label">Completadas</div><div class="stat-number" id="statDone">0</div><div class="stat-foot">Pasos realizados</div></div>
+        <div class="card"><div class="stat-label">Materias</div><div class="stat-number" id="statSubjects">0</div><div class="stat-foot">En tu espacio académico</div></div>
+        <div class="card"><div class="stat-label">Exámenes</div><div class="stat-number" id="statExams">0</div><div class="stat-foot">Próximas evaluaciones</div></div>
+      </div>
+      <div class="grid two-col">
+        <div class="card"><div class="row between"><h3>Mi lista de hoy</h3><button class="btn secondary small" data-go="calendar">Ver agenda</button></div><div id="homeTasks"></div><form id="taskForm" class="row" style="margin-top:12px"><input id="taskInput" placeholder="Añadir una actividad..." required><button class="btn" type="submit">+</button></form></div>
+        <div class="card"><h3>Progreso del día</h3><div class="stat-number" id="completion">0%</div><div class="progress"><span id="completionBar" style="width:0%"></span></div><p style="margin-top:12px">Avanza a tu ritmo. No necesitas llenar cada minuto para tener un buen día.</p></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-calendar">
+      <div class="section-head"><div><h2>Mi calendario</h2><p>Compromisos y sesiones en un mismo lugar.</p></div><button class="btn" id="addCalendarBtn">+ Añadir evento</button></div>
+      <div class="card"><div id="calendarList"></div></div>
+    </section>
+
+    <section class="view" id="view-studies">
+      <div class="section-head"><div><h2>Espacio académico</h2><p>Materias, contenidos, exámenes y sesiones de estudio.</p></div><span class="badge">STUDIES</span></div>
+      <div class="tabs">
+        <button class="tab active" data-study-tab="overview">Resumen</button>
+        <button class="tab" data-study-tab="subjects">Materias</button>
+        <button class="tab" data-study-tab="exams">Exámenes</button>
+        <button class="tab" data-study-tab="sessions">Sesiones</button>
+        <button class="tab" data-study-tab="quiz">Evaluación</button>
+      </div>
+      <div id="study-overview" class="study-panel">
+        <div class="grid stats">
+          <div class="card"><div class="stat-label">Materias</div><div class="stat-number" id="studySubjectCount">0</div></div>
+          <div class="card"><div class="stat-label">Exámenes pendientes</div><div class="stat-number" id="studyExamCount">0</div></div>
+          <div class="card"><div class="stat-label">Sesiones</div><div class="stat-number" id="studySessionCount">0</div></div>
+          <div class="card"><div class="stat-label">Objetivo diario</div><div class="stat-number" id="studyGoalDisplay">120</div><div class="stat-foot">minutos</div></div>
+        </div>
+        <div class="grid two-col"><div class="card"><h3>Próximos exámenes</h3><div id="upcomingExams"></div></div><div class="card"><h3>Objetivo de estudio</h3><label>Minutos al día<input id="studyGoal" type="number" min="15" max="600" step="15" value="120"></label><p style="margin-top:10px">DAYFLOW utilizará este objetivo para proponer sesiones dentro de tu disponibilidad.</p></div></div>
+      </div>
+      <div id="study-subjects" class="study-panel" hidden>
+        <div class="grid two-col">
+          <div class="card"><h3>Mis materias</h3><div id="subjectList"></div></div>
+          <div class="card"><h3>Añadir materia</h3><form id="subjectForm" class="grid">
+            <label>Nombre de la materia<input id="subjectName" placeholder="Ej. Historia" required></label>
+            <label>Profesor (opcional)<input id="subjectTeacher" placeholder="Nombre del profesor"></label>
+            <button class="btn" type="submit">Crear materia</button>
+          </form></div>
+        </div>
+        <div class="card" style="margin-top:16px"><h3>Temario de la materia</h3><div class="form-grid"><label>Materia<select id="topicSubject"></select></label><label>Capítulo<input id="chapterName" placeholder="Ej. La expansión europea"></label><label>Tema<input id="topicName" placeholder="Ej. Viajes de exploración"></label></div><div class="form-actions"><button class="btn" id="addTopicBtn">Añadir tema</button></div><div id="topicList" style="margin-top:14px"></div></div>
+      </div>
+      <div id="study-exams" class="study-panel" hidden>
+        <div class="grid two-col"><div class="card"><h3>Próximas evaluaciones</h3><div id="examList"></div></div><div class="card"><h3>Registrar examen</h3><form id="examForm" class="grid">
+          <label>Nombre<input id="examName" placeholder="Ej. Prueba de Historia" required></label>
+          <label>Materia<select id="examSubject"></select></label>
+          <label>Fecha<input id="examDate" type="date" required></label>
+          <label>Prioridad<select id="examPriority"><option>Alta</option><option>Media</option><option>Baja</option></select></label>
+          <label>Contenidos que entran<textarea id="examContent" rows="3" placeholder="Capítulos y temas incluidos..."></textarea></label>
+          <button class="btn" type="submit">Guardar examen</button>
+        </form></div></div>
+      </div>
+      <div id="study-sessions" class="study-panel" hidden>
+        <div class="grid two-col"><div class="card"><h3>Mis sesiones</h3><div id="sessionList"></div></div><div class="card"><h3>Crear sesión</h3><form id="sessionForm" class="grid">
+          <label>Materia<select id="sessionSubject"></select></label>
+          <label>Fecha<input id="sessionDate" type="date" required></label>
+          <label>Hora<input id="sessionTime" type="time" value="16:00" required></label>
+          <label>Duración<select id="sessionDuration"><option value="25">25 minutos</option><option value="30" selected>30 minutos</option><option value="45">45 minutos</option><option value="60">60 minutos</option><option value="90">90 minutos</option></select></label>
+          <label>Tema o actividad<input id="sessionTopic" placeholder="Ej. Repasar capítulo 2"></label>
+          <button class="btn" type="submit">Programar sesión</button>
+        </form><button class="btn soft" id="autoPlan" style="margin-top:10px;width:100%">✦ Proponer plan de estudio</button><p style="margin-top:10px">La propuesta usará tu objetivo diario y las evaluaciones próximas. Revisa los horarios antes de guardarlos.</p></div></div>
+      </div>
+      <div id="study-quiz" class="study-panel" hidden>
+        <div class="grid two-col"><div class="card"><h3>Evaluación rápida</h3><label>Materia<select id="quizSubject"></select></label><label style="margin-top:12px">Tema<input id="quizTopic" placeholder="Ej. Viajes de exploración"></label><p style="margin:14px 0">Pregunta de demostración: ¿Cuál fue uno de los principales motivos de los viajes de exploración europeos?</p><div id="quizOptions"><button class="quiz-option" data-answer="a">Conseguir nuevas rutas comerciales.</button><button class="quiz-option" data-answer="b">Eliminar las monarquías europeas.</button><button class="quiz-option" data-answer="c">Dejar de comerciar con otros continentes.</button></div><div id="quizFeedback"></div></div><div class="card"><h3>Cómo funciona el dominio</h3><p>Las respuestas de las evaluaciones pueden ayudar a detectar qué temas necesitan más repaso. En esta primera versión, la pregunta es ilustrativa y no representa una evaluación completa.</p><div class="stat-number" id="quizScore">—</div><div class="stat-foot">Resultado de tu última pregunta</div></div></div>
+      </div>
+    </section>
+
+
+    <section class="view" id="view-games">
+      <div class="section-head"><div><h2>Zona de juegos</h2><p>Una pausa para divertirte y poner a prueba tu memoria musical.</p></div><span class="badge">PLAY</span></div>
+      <div class="card" style="background:var(--dark);color:#f4f1ea;border:0"><div class="eyebrow" style="color:#bdb8ad">JUEGO MUSICAL</div><h2 style="font-size:25px;margin:8px 0;color:white">Adivina lo que sigue</h2><p style="color:#d0cbc1">Escucha un fragmento y adivina el nombre de la canción entre cuatro opciones.</p></div>
+      <div class="tabs" id="gameCategories"><button class="tab active" data-game-category="mjbruno">Michael Jackson + Bruno Mars</button><button class="tab" data-game-category="others">Los demás</button></div>
+      <div class="grid two-col">
+        <div class="card"><div class="row between"><h3 id="gameCategoryTitle">Michael Jackson y Bruno Mars</h3><span class="badge" id="gameCount">0 canciones</span></div><div id="gameTrackList" class="list"></div></div>
+        <div class="card"><h3>Añadir una canción propia</h3><form id="gameTrackForm" class="grid">
+          <label>Nombre de la canción<input id="gameSongTitle" placeholder="Ej. Billie Jean" required></label>
+          <label>Artista<input id="gameSongArtist" placeholder="Ej. Michael Jackson" required></label>
+          <label>Fuente de audio<select id="gameSongPlatform"><option value="youtube">YouTube</option><option value="spotify">Spotify</option></select></label>
+          <label>Enlace de la canción<input id="gameSongUrl" type="url" placeholder="Pega aquí el enlace" required></label>
+          <label>Respuesta correcta (nombre de la canción)<input id="gameCorrect" placeholder="Escribe el título correcto" required></label>
+          <label>Opción incorrecta 1<input id="gameWrong1" placeholder="Otro título posible" required></label>
+          <label>Opción incorrecta 2<input id="gameWrong2" placeholder="Otro título posible" required></label>
+          <label>Opción incorrecta 3<input id="gameWrong3" placeholder="Otro título posible" required></label>
+          <button class="btn" type="submit">Guardar canción</button>
+        </form><p style="margin-top:12px">Las canciones de la biblioteca ya vienen cargadas. Si añades una propia, pega el enlace de audio y escribe cuatro posibles títulos.</p></div>
+      </div>
+      <div class="card" id="gamePlayer" style="margin-top:16px"><div class="empty">Elige una canción de la lista para comenzar a jugar.</div></div>
+      <div class="card" style="margin-top:16px"><h3>Biblioteca de canciones</h3><div id="gameSuggestions" class="list"></div></div>
+    </section>
+    <section class="view" id="view-meals"><div class="section-head"><div><h2>Alimentación</h2><p>Organiza tus comidas y horarios. Los planes son opcionales y editables.</p></div></div><div class="card"><h3>Planes semanales opcionales</h3><p>Elige un día para ver ideas de desayuno, almuerzo y cena. Puedes adaptar los platos a tus gustos y necesidades.</p><div class="tabs" id="mealPlanDays"><button class="tab active" data-meal-day="0">Lunes</button><button class="tab" data-meal-day="1">Martes</button><button class="tab" data-meal-day="2">Miércoles</button><button class="tab" data-meal-day="3">Jueves</button><button class="tab" data-meal-day="4">Viernes</button><button class="tab" data-meal-day="5">Sábado</button><button class="tab" data-meal-day="6">Domingo</button></div><div id="mealPlanPreview" class="list"></div><button class="btn soft" id="useMealPlan" style="margin-top:12px">Añadir este plan a mi agenda</button></div><div class="card" style="margin-top:16px"><h3>Mi plan personal</h3><div id="mealList"></div><form id="mealForm" class="form-grid" style="margin-top:15px"><label>Comida<input id="mealName" placeholder="Ej. Desayuno" required></label><label>Hora<input id="mealTime" type="time" value="08:00"></label><button class="btn" type="submit">Añadir comida</button></form></div></section>
+    <section class="view" id="view-activity"><div class="section-head"><div><h2>Actividad</h2><p>Elige una rutina, sigue los ejercicios y registra lo que termines.</p></div></div>
+      <div class="card"><h3>Elige tu nivel</h3><div class="routine-grid"><button class="routine-card" data-routine="light"><strong>🌿 Ligera</strong><span class="tiny muted">Para activar el cuerpo · 12–15 min</span></button><button class="routine-card" data-routine="normal"><strong>⚡ Normal</strong><span class="tiny muted">Un entrenamiento equilibrado · 18–20 min</span></button><button class="routine-card" data-routine="strong"><strong>🔥 Fuerte</strong><span class="tiny muted">Más exigente, con descansos · 22–25 min</span></button></div><div id="routineDetails" style="margin-top:16px"><div class="empty">Selecciona una rutina para ver los ejercicios.</div></div></div>
+      <div class="card" style="margin-top:16px"><h3>Mi historial de actividad</h3><div id="activityList"></div><form id="activityForm" class="form-grid" style="margin-top:15px"><label>Otra actividad<input id="activityName" placeholder="Ej. Caminata" required></label><label>Duración (minutos)<input id="activityDuration" type="number" min="5" value="30"></label><button class="btn">Añadir actividad</button></form></div></section>
+    <section class="view" id="view-finance"><div class="section-head"><div><h2>Mis finanzas</h2><p>Organiza tus ahorros y piensa antes de gastar.</p></div></div>
+      <div class="grid stats"><div class="card"><div class="stat-label">Total ahorrado</div><div class="finance-total" id="financeSaved">$0</div><div class="stat-foot">Suma de tus metas</div></div><div class="card"><div class="stat-label">Metas activas</div><div class="finance-total" id="financeGoalCount">0</div><div class="stat-foot">Objetivos de ahorro</div></div></div>
+      <div class="grid two-col"><div class="card"><h3>Crear una meta de ahorro</h3><form id="financeGoalForm" class="grid"><label>¿Para qué estás ahorrando?<input id="financeGoalName" placeholder="Ej. Una camiseta" required></label><label>¿Cuánto quieres reunir? (CLP)<input id="financeGoalTarget" type="number" min="1" placeholder="40000" required></label><label>¿Cuánto tienes ahorrado? (CLP)<input id="financeGoalCurrent" type="number" min="0" value="0"></label><button class="btn">Guardar meta</button></form></div><div class="card"><h3>Un recordatorio antes de comprar</h3><div class="quote" id="spendingQuote">¿Lo necesito de verdad o solo lo quiero en este momento?</div><button class="btn soft" id="newQuote" style="margin-top:12px">Dame otra frase</button></div></div>
+      <div class="section-head"><div><h3>Mis metas</h3><p>Actualiza tus ahorros cuando guardes dinero.</p></div></div><div id="financeGoals" class="list"></div>
+    </section>
+    <section class="view" id="view-habits"><div class="section-head"><div><h2>Hábitos</h2><p>Pequeños pasos, constancia real.</p></div></div><div class="card"><h3>Hábitos comunes</h3><p>Agrega solo los que te sirvan. No tienes que hacerlos todos.</p><div id="habitPresets" class="list" style="margin-top:12px"></div></div><div class="card" style="margin-top:16px"><h3>Mis hábitos</h3><div id="habitList"></div><form id="habitForm" class="row" style="margin-top:12px"><input id="habitName" placeholder="Añadir un hábito..." required><button class="btn">+</button></form></div></section>
+    <section class="view" id="view-progress"><div class="section-head"><div><h2>Mi progreso</h2><p>Una mirada a tus actividades y objetivos.</p></div></div><div class="grid stats"><div class="card"><div class="stat-label">Tareas completadas</div><div class="stat-number" id="progressDone">0</div></div><div class="card"><div class="stat-label">Materias registradas</div><div class="stat-number" id="progressSubjects">0</div></div><div class="card"><div class="stat-label">Sesiones realizadas</div><div class="stat-number" id="progressSessions">0</div></div><div class="card"><div class="stat-label">Hábitos</div><div class="stat-number" id="progressHabits">0</div></div></div><div class="card"><h3>Tu avance diario</h3><div class="stat-number" id="progressPercent">0%</div><div class="progress"><span id="progressBar" style="width:0%"></span></div></div></section>
+    <section class="view" id="view-settings"><div class="section-head"><div><h2>Configuración</h2><p>Adapta DAYFLOW a tu rutina.</p></div></div><div class="card"><form id="settingsForm" class="grid"><label>Tu nombre<input id="userName" placeholder="¿Cómo te llamas?"></label><div class="form-grid"><label>Hora de despertar<input id="wakeTime" type="time" value="07:00"></label><label>Hora de dormir<input id="sleepTime" type="time" value="22:30"></label></div><label>Ocupación<select id="occupation"><option>Estudiante</option><option>Universitario/a</option><option>Trabajador/a</option><option>Trabajo y estudio</option><option>Otra</option></select></label><button class="btn">Guardar preferencias</button></form><p style="margin-top:15px">Los datos de esta demo se guardan localmente en este navegador. No se sincronizan entre dispositivos.</p></div></section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const today=()=>new Date().toISOString().slice(0,10);
+const defaultData={
+  name:"Alex",wake:"07:00",sleep:"22:30",occupation:"Estudiante",goal:120,
+  tasks:[{name:"Revisar agenda",done:false},{name:"Organizar prioridades",done:false}],
+  subjects:[
+    {id:1,name:"Matemáticas",teacher:"",topics:[]},
+    {id:2,name:"Historia",teacher:"",topics:[{chapter:"La expansión europea",topic:"Los viajes de exploración",mastery:0}]},
+    {id:3,name:"Ciencias",teacher:"",topics:[]},
+    {id:4,name:"Lenguaje",teacher:"",topics:[]}
+  ],
+  exams:[],sessions:[],meals:[{name:"Desayuno",time:"08:00"},{name:"Almuerzo",time:"13:30"},{name:"Cena",time:"20:00"}],
+  activities:[],habits:[],financeGoals:[],gameTracks:[]
+};
+let data;
+try{data={...defaultData,...JSON.parse(localStorage.getItem("dayflow-data")||"{}")}}catch{data={...defaultData}}
+data.financeGoals=data.financeGoals||[];data.activities=data.activities||[];data.tasks=data.tasks||[];data.gameTracks=data.gameTracks||[];
+function save(){localStorage.setItem("dayflow-data",JSON.stringify(data));renderAll()}
+function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2300)}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showView(name){
+  $$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
+  $$(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
+  const titles={home:["Un día a tu manera.","Todo lo que necesitas, en un solo lugar."],calendar:["Tu calendario.","Tus compromisos y espacios disponibles."],studies:["Tu espacio académico.","Aprende, repasa y prepárate con tiempo."],meals:["Alimentación.","Organiza tus comidas."],activity:["Muévete a tu ritmo.","Actividad y descanso."],finance:["Cuida tu dinero.","Ahorra con intención y evita gastos impulsivos."],habits:["Construye tus hábitos.","La constancia empieza con pequeños pasos."],progress:["Mira cuánto avanzas.","Tu progreso, sin comparaciones."],settings:["Tu configuración.","Haz que DAYFLOW se adapte a ti."],games:["Zona de juegos.","Escucha, adivina y suma puntos."]};
+  $("#pageTitle").textContent=titles[name][0];$("#pageSubtitle").textContent=titles[name][1];
+}
+function setStudyTab(tab){$$("[data-study-tab]").forEach(b=>b.classList.toggle("active",b.dataset.studyTab===tab));$$(".study-panel").forEach(p=>p.hidden=p.id!=="study-"+tab)}
+function optionsForSubjects(){["#topicSubject","#examSubject","#sessionSubject","#quizSubject"].forEach(sel=>{const el=$(sel);if(!el)return;const old=el.value;el.innerHTML=data.subjects.map(s=>`<option value="${s.id}">${escapeHTML(s.name)}</option>`).join("");if(data.subjects.some(s=>String(s.id)===old))el.value=old})}
+function renderHome(){
+  $("#helloName").textContent=data.name||"Hola";$("#avatar").textContent=(data.name||"A").trim().charAt(0).toUpperCase();
+  $("#statTasks").textContent=data.tasks.length;$("#statDone").textContent=data.tasks.filter(t=>t.done).length;$("#statSubjects").textContent=data.subjects.length;$("#statExams").textContent=data.exams.length;
+  const done=data.tasks.filter(t=>t.done).length,pct=data.tasks.length?Math.round(done/data.tasks.length*100):0;
+  $("#completion").textContent=pct+"%";$("#completionBar").style.width=pct+"%";
+  $("#homeTasks").innerHTML=data.tasks.length?data.tasks.map((t,i)=>`<div class="task ${t.done?"done":""}"><input type="checkbox" data-task="${i}" ${t.done?"checked":""}><span class="task-name">${escapeHTML(t.name)}</span><span class="task-actions"><button type="button" data-edit-task="${i}" aria-label="Editar tarea">Editar</button><button type="button" data-delete-task="${i}" aria-label="Borrar tarea">×</button></span></div>`).join(""):'<div class="empty">No tienes actividades todavía.</div>';
+}
+function renderSubjects(){
+  $("#subjectList").innerHTML=data.subjects.length?data.subjects.map(s=>`<div class="list-item"><div><div class="row"><span class="dot" style="background:${["#7285a6","#b18a68","#78977d","#a18aaf"][s.id%4]}"></span><span class="list-title">${escapeHTML(s.name)}</span></div><div class="list-sub">${escapeHTML(s.teacher||"Sin profesor asignado")} · ${s.topics.length} temas</div></div><button class="icon-btn" data-delete-subject="${s.id}" aria-label="Eliminar materia">×</button></div>`).join(""):'<div class="empty">Añade tu primera materia.</div>';
+  const all=data.subjects.flatMap(s=>s.topics.map(t=>({...t,subject:s.name})));
+  $("#topicList").innerHTML=all.length?all.map(t=>`<div class="topic"><div class="topic-head"><span>${escapeHTML(t.subject)} · ${escapeHTML(t.chapter)}</span><span class="badge">${t.mastery||0}% dominio</span></div><div class="list-sub">${escapeHTML(t.topic)}</div></div>`).join(""):'<div class="empty">Todavía no hay temas registrados.</div>';
+  optionsForSubjects();
+}
+function renderExams(){
+  const sorted=[...data.exams].sort((a,b)=>a.date.localeCompare(b.date));
+  const html=sorted.length?sorted.map(e=>`<div class="list-item"><div><div class="list-title">${escapeHTML(e.name)}</div><div class="list-sub">${escapeHTML(subjectName(e.subjectId))} · ${e.date}</div>${e.content?`<div class="list-sub">${escapeHTML(e.content)}</div>`:""}</div><div class="row"><span class="badge ${e.priority==="Alta"?"high":e.priority==="Media"?"medium":""}">${e.priority}</span><button class="icon-btn" data-delete-exam="${e.id}">×</button></div></div>`).join(""):'<div class="empty">No tienes exámenes registrados.</div>';
+  $("#examList").innerHTML=html;$("#upcomingExams").innerHTML=html;
+}
+function subjectName(id){return data.subjects.find(s=>String(s.id)===String(id))?.name||"Materia eliminada"}
+function renderSessions(){
+  $("#sessionList").innerHTML=data.sessions.length?data.sessions.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(s=>`<div class="list-item"><div><div class="list-title">${escapeHTML(subjectName(s.subjectId))}</div><div class="list-sub">${s.date} · ${s.time} · ${s.duration} min${s.topic?" · "+escapeHTML(s.topic):""}</div></div><div class="row"><label style="display:flex;align-items:center;gap:5px"><input style="width:auto" type="checkbox" data-session="${s.id}" ${s.done?"checked":""}> <span class="tiny">Hecha</span></label><button class="icon-btn" data-delete-session="${s.id}">×</button></div></div>`).join(""):'<div class="empty">Aún no has programado sesiones.</div>';
+}
+function renderCalendar(){
+  const items=[
+    ...data.sessions.map(s=>({date:s.date,time:s.time,title:subjectName(s.subjectId)+" · "+(s.topic||"Estudio"),kind:"Estudio"})),
+    ...data.exams.map(e=>({date:e.date,time:"",title:e.name,kind:"Examen"})),
+    ...data.meals.map(m=>({date:today(),time:m.time,title:m.name,kind:"Comida"})),
+    ...data.activities.map(a=>({date:a.date||today(),time:a.time||"",title:a.name+" · "+a.duration+" min",kind:"Actividad"}))
+  ].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  $("#calendarList").innerHTML=items.length?items.map(i=>`<div class="calendar-item"><div class="calendar-time">${i.date}<br>${i.time||"Todo el día"}</div><div><div class="calendar-title">${escapeHTML(i.title)}</div><div class="list-sub">${i.kind}</div></div></div>`).join(""):'<div class="empty">Tu calendario está despejado. Añade una sesión o compromiso.</div>';
+}
+const habitPresets=["Beber agua durante el día","Leer 10 minutos","Ordenar mi espacio","Preparar la mochila o bolso","Hacer una pausa sin pantallas","Caminar o moverme un rato","Acostarme a una hora estable","Escribir cómo me fue hoy","Cepillarme los dientes","Estudiar o repasar 15 minutos"];
+const mealPlans=[
+ [{name:"Desayuno: yogur con avena y fruta",time:"08:00"},{name:"Almuerzo: pollo, arroz y ensalada",time:"13:30"},{name:"Cena: tortilla de verduras y pan",time:"20:00"}],
+ [{name:"Desayuno: tostadas con queso y fruta",time:"08:00"},{name:"Almuerzo: lentejas con verduras",time:"13:30"},{name:"Cena: sándwich de huevo y tomate",time:"20:00"}],
+ [{name:"Desayuno: leche, cereal y plátano",time:"08:00"},{name:"Almuerzo: pescado, papas y ensalada",time:"13:30"},{name:"Cena: crema de verduras y tostadas",time:"20:00"}],
+ [{name:"Desayuno: yogur con fruta y frutos secos",time:"08:00"},{name:"Almuerzo: carne o legumbres con quinoa",time:"13:30"},{name:"Cena: quesadilla con verduras",time:"20:00"}],
+ [{name:"Desayuno: marraqueta con huevo y fruta",time:"08:00"},{name:"Almuerzo: pasta con salsa de tomate y atún",time:"13:30"},{name:"Cena: ensalada completa con pan",time:"20:00"}],
+ [{name:"Desayuno: panqueques de avena y fruta",time:"09:00"},{name:"Almuerzo: arroz con pollo y verduras",time:"13:30"},{name:"Cena: sopa casera y sándwich",time:"20:00"}],
+ [{name:"Desayuno: tostadas, queso y fruta",time:"09:00"},{name:"Almuerzo: pastel de papas con ensalada",time:"14:00"},{name:"Cena: omelette y verduras",time:"20:00"}]
+];
+let selectedMealDay=0;
+function renderMealPlan(){
+  $$("[data-meal-day]").forEach(b=>b.classList.toggle("active",+b.dataset.mealDay===selectedMealDay));
+  $("#mealPlanPreview").innerHTML=mealPlans[selectedMealDay].map(m=>`<div class="list-item"><div><div class="list-title">${escapeHTML(m.name)}</div><div class="list-sub">${m.time}</div></div></div>`).join("");
+}
+function renderHabitPresets(){
+  $("#habitPresets").innerHTML=habitPresets.map((h,i)=>{const exists=data.habits.some(x=>x.name.toLowerCase()===h.toLowerCase());return `<div class="list-item"><div class="list-title">${escapeHTML(h)}</div><button class="btn ${exists?"secondary":"soft"} small" data-add-habit-preset="${i}" ${exists?"disabled":""}>${exists?"Añadido":"＋ Añadir"}</button></div>`}).join("");
+}
+function renderOther(){
+  $("#mealList").innerHTML=data.meals.map((m,i)=>`<div class="list-item"><div><div class="list-title">${escapeHTML(m.name)}</div><div class="list-sub">${m.time}</div></div><button class="icon-btn" data-delete-meal="${i}">×</button></div>`).join("");
+  $("#activityList").innerHTML=data.activities.length?data.activities.map((a,i)=>`<div class="list-item"><div><div class="list-title">${escapeHTML(a.name)} · ${a.duration} min</div><div class="list-sub">${a.date||today()}${a.level?" · Rutina "+escapeHTML(a.level):""}</div></div><button class="icon-btn" data-delete-activity="${i}">×</button></div>`).join(""):'<div class="empty">Todavía no has registrado actividad.</div>';
+  $("#habitList").innerHTML=data.habits.length?data.habits.map((h,i)=>`<div class="task"><label style="display:flex;align-items:center;gap:10px;flex:1"><input type="checkbox" data-habit="${i}" ${h.done?"checked":""}><span class="task-name">${escapeHTML(h.name)}</span></label><button class="icon-btn" data-delete-habit="${i}" aria-label="Eliminar hábito">×</button></div>`).join(""):'<div class="empty">Añade un hábito para empezar.</div>';
+  renderHabitPresets();renderFinance();
+  $("#progressDone").textContent=data.tasks.filter(t=>t.done).length;$("#progressSubjects").textContent=data.subjects.length;$("#progressSessions").textContent=data.sessions.filter(s=>s.done).length;$("#progressHabits").textContent=data.habits.filter(h=>h.done).length;
+  const p=data.tasks.length?Math.round(data.tasks.filter(t=>t.done).length/data.tasks.length*100):0;$("#progressPercent").textContent=p+"%";$("#progressBar").style.width=p+"%";
+}
+const money=n=>new Intl.NumberFormat("es-CL",{style:"currency",currency:"CLP",maximumFractionDigits:0}).format(Number(n)||0);
+function renderFinance(){
+  const goals=data.financeGoals||[];const total=goals.reduce((sum,g)=>sum+(+g.current||0),0);
+  $("#financeSaved").textContent=money(total);$("#financeGoalCount").textContent=goals.length;
+  $("#financeGoals").innerHTML=goals.length?goals.map(g=>{const pct=Math.min(100,Math.round((+g.current||0)/(+g.target||1)*100));return `<div class="card"><div class="row between"><div><div class="list-title">${escapeHTML(g.name)}</div><div class="list-sub">${money(g.current)} de ${money(g.target)}</div></div><button class="icon-btn" data-delete-goal="${g.id}">×</button></div><div class="progress" style="margin:12px 0"><span style="width:${pct}%"></span></div><div class="row between"><span class="tiny muted">${pct}% completado</span><button class="btn soft small" data-add-saving="${g.id}">＋ Añadir ahorro</button></div></div>`}).join(""):'<div class="empty card">Todavía no tienes metas. Crea una para empezar a ahorrar.</div>';
+}
+const quotes=["Antes de comprar, espera 24 horas. Si todavía lo quieres, vuelve a pensarlo.","No gastes hoy el dinero que te acerca a una meta.","Pregúntate: ¿lo necesito, lo usaré y cabe en mi presupuesto?","Un pequeño ahorro también cuenta. No tienes que hacerlo todo de una vez.","Que esté en oferta no significa que lo necesites.","Primero separa tus ahorros; después decide qué puedes gastar."];
+const routines={
+ light:{label:"ligera",items:[["Marcha en el sitio",60,"seg"],["Sentadillas suaves",10,"reps"],["Flexiones contra la pared",10,"reps"],["Puente de glúteos",12,"reps"],["Bird-dog",10,"reps"],["Estiramiento suave",60,"seg"]]},
+ normal:{label:"normal",items:[["Marcha rápida en el sitio",90,"seg"],["Sentadillas",12,"reps"],["Flexiones apoyando rodillas",8,"reps"],["Zancadas alternas",10,"reps"],["Puente de glúteos",15,"reps"],["Plancha",20,"seg"],["Descanso",45,"seg"]]},
+ strong:{label:"fuerte",items:[["Jumping jacks",40,"seg"],["Sentadillas",15,"reps"],["Flexiones apoyando rodillas",10,"reps"],["Zancadas alternas",12,"reps"],["Mountain climbers lentos",30,"seg"],["Plancha",25,"seg"],["Descanso",60,"seg"],["Puente de glúteos",18,"reps"]]}
+};
+let selectedRoutine=null,exerciseIndex=0,timerSeconds=0,timerInterval=null;
+function stopTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null}}
+function renderRoutine(){
+  $$("[data-routine]").forEach(b=>b.classList.toggle("selected",b.dataset.routine===selectedRoutine));
+  const box=$("#routineDetails");if(!selectedRoutine){box.innerHTML='<div class="empty">Selecciona una rutina para ver los ejercicios.</div>';return}
+  const r=routines[selectedRoutine];
+  box.innerHTML=`<div class="row between"><div><h3>Rutina ${r.label}</h3><p>Haz los movimientos a tu ritmo. Si algo duele, detente y descansa.</p></div><span class="badge">${r.items.length} ejercicios</span></div><div style="margin-top:10px">${r.items.map((it,i)=>`<div class="exercise-row"><span>${i+1}. ${escapeHTML(it[0])}</span><strong>${it[1]} ${it[2]==="seg"?"segundos":"reps"}</strong></div>`).join("")}</div><div class="card" style="margin-top:14px;background:#f7f6f1;box-shadow:none"><div class="eyebrow" id="timerStep">EJERCICIO 1 DE ${r.items.length}</div><h3 id="timerExercise" style="text-align:center;margin:8px 0">${escapeHTML(r.items[0][0])}</h3><div class="timer" id="exerciseTimer">${r.items[0][2]==="seg"?formatTime(r.items[0][1]):r.items[0][1]+" reps"}</div><div class="timer-controls"><button class="btn" id="timerStart">Iniciar temporizador</button><button class="btn secondary" id="timerNext">Siguiente</button></div><p id="timerHint" style="text-align:center;margin-top:10px">${r.items[0][2]==="seg"?"Sigue el temporizador.":"Completa las repeticiones y pulsa Siguiente."}</p></div>`;
+  $("#timerStart").addEventListener("click",startTimer);$("#timerNext").addEventListener("click",nextExercise);
+}
+function formatTime(n){return `${String(Math.floor(n/60)).padStart(2,"0")}:${String(n%60).padStart(2,"0")}`}
+function startTimer(){const item=routines[selectedRoutine].items[exerciseIndex];if(item[2]!=="seg"){toast("Este ejercicio se cuenta por repeticiones");return}if(timerInterval){stopTimer();$("#timerStart").textContent="Continuar";return}if(timerSeconds<=0)timerSeconds=item[1];$("#timerStart").textContent="Pausar";timerInterval=setInterval(()=>{timerSeconds--;$("#exerciseTimer").textContent=formatTime(timerSeconds);if(timerSeconds<=0){stopTimer();$("#timerStart").textContent="Iniciar de nuevo";$("#timerHint").textContent="¡Tiempo! Descansa si lo necesitas y pasa al siguiente.";toast("¡Ejercicio terminado!")}},1000)}
+function nextExercise(){stopTimer();const r=routines[selectedRoutine];if(exerciseIndex<r.items.length-1){exerciseIndex++;timerSeconds=0;renderRoutine();}else{const duration=Math.max(1,Math.round(r.items.reduce((a,x)=>a+(x[2]==="seg"?x[1]:35),0)/60));data.activities.push({name:"Rutina "+r.label,duration,date:today(),level:r.label,completed:true});save();selectedRoutine=null;exerciseIndex=0;timerSeconds=0;renderRoutine();toast("¡Rutina completada y guardada en tu actividad!")}}
+
+let gameCategory="mjbruno",activeGameTrack=null,gameScore=0;
+// Biblioteca precargada: canciones de álbumes estándar, sin remixes ni bonus de ediciones especiales.
+const builtInSongs = {
+mjbruno: `Got to Be There|Michael Jackson
+Rockin' Robin|Michael Jackson
+Ain't No Sunshine|Michael Jackson
+I Wanna Be Where You Are|Michael Jackson
+Girl Don't Take Your Love from Me|Michael Jackson
+Ben|Michael Jackson
+Greatest Show on Earth|Michael Jackson
+People Make the World Go 'Round|Michael Jackson
+We've Got a Good Thing Going|Michael Jackson
+You Can Cry on My Shoulder|Michael Jackson
+With a Child's Heart|Michael Jackson
+Happy|Michael Jackson
+Music and Me|Michael Jackson
+Morning Glow|Michael Jackson
+With a Child's Heart|Michael Jackson
+Too Young|Michael Jackson
+One Day in Your Life|Michael Jackson
+We're Almost There|Michael Jackson
+Take Me Back|Michael Jackson
+Just a Little Bit of You|Michael Jackson
+Dear Michael|Michael Jackson
+You Are There|Michael Jackson
+Dapper-Dan|Michael Jackson
+I'll Come Home to You|Michael Jackson
+We're Almost There|Michael Jackson
+Don't Stop 'Til You Get Enough|Michael Jackson
+Rock with You|Michael Jackson
+Workin' Day and Night|Michael Jackson
+Get on the Floor|Michael Jackson
+Off the Wall|Michael Jackson
+Girlfriend|Michael Jackson
+She's Out of My Life|Michael Jackson
+I Can't Help It|Michael Jackson
+It's the Falling in Love|Michael Jackson
+Burn This Disco Out|Michael Jackson
+Wanna Be Startin' Somethin'|Michael Jackson
+Baby Be Mine|Michael Jackson
+The Girl Is Mine|Michael Jackson
+Thriller|Michael Jackson
+Beat It|Michael Jackson
+Billie Jean|Michael Jackson
+Human Nature|Michael Jackson
+P.Y.T. (Pretty Young Thing)|Michael Jackson
+The Lady in My Life|Michael Jackson
+Bad|Michael Jackson
+The Way You Make Me Feel|Michael Jackson
+Speed Demon|Michael Jackson
+Liberian Girl|Michael Jackson
+Just Good Friends|Michael Jackson
+Another Part of Me|Michael Jackson
+Man in the Mirror|Michael Jackson
+I Just Can't Stop Loving You|Michael Jackson
+Dirty Diana|Michael Jackson
+Smooth Criminal|Michael Jackson
+Leave Me Alone|Michael Jackson
+Jam|Michael Jackson
+Why You Wanna Trip on Me|Michael Jackson
+In the Closet|Michael Jackson
+She Drives Me Wild|Michael Jackson
+Remember the Time|Michael Jackson
+Can't Let Her Get Away|Michael Jackson
+Heal the World|Michael Jackson
+Black or White|Michael Jackson
+Who Is It|Michael Jackson
+Give In to Me|Michael Jackson
+Will You Be There|Michael Jackson
+Keep the Faith|Michael Jackson
+Gone Too Soon|Michael Jackson
+Dangerous|Michael Jackson
+Scream|Michael Jackson
+Grenade|Bruno Mars
+Just the Way You Are|Bruno Mars
+Our First Time|Bruno Mars
+Runaway Baby|Bruno Mars
+The Lazy Song|Bruno Mars
+Marry You|Bruno Mars
+Talking to the Moon|Bruno Mars
+Count on Me|Bruno Mars
+The Other Side|Bruno Mars
+Somewhere in Brooklyn|Bruno Mars
+Liquor Store Blues|Bruno Mars
+It Will Rain|Bruno Mars
+Young Girls|Bruno Mars
+Locked Out of Heaven|Bruno Mars
+Gorilla|Bruno Mars
+Treasure|Bruno Mars
+Moonshine|Bruno Mars
+When I Was Your Man|Bruno Mars
+Natalie|Bruno Mars
+Show Me|Bruno Mars
+Money Make Her Smile|Bruno Mars
+If I Knew|Bruno Mars
+24K Magic|Bruno Mars
+Chunky|Bruno Mars
+Perm|Bruno Mars
+That's What I Like|Bruno Mars
+Versace on the Floor|Bruno Mars
+Straight Up & Down|Bruno Mars
+Calling All My Lovelies|Bruno Mars
+Finesse|Bruno Mars`.trim(),
+others: `Jolene|Dolly Parton
+I Will Always Love You|Whitney Houston
+I Wanna Dance with Somebody|Whitney Houston
+Dancing Queen|ABBA
+Mamma Mia|ABBA
+Gimme! Gimme! Gimme!|ABBA
+Take a Chance on Me|ABBA
+Viva la Vida|Coldplay
+Yellow|Coldplay
+Fix You|Coldplay
+The Scientist|Coldplay
+A Sky Full of Stars|Coldplay
+Shape of You|Ed Sheeran
+Perfect|Ed Sheeran
+Thinking Out Loud|Ed Sheeran
+Bad Habits|Ed Sheeran
+Blinding Lights|The Weeknd
+Save Your Tears|The Weeknd
+Can't Feel My Face|The Weeknd
+Starboy|The Weeknd
+Flowers|Miley Cyrus
+Wrecking Ball|Miley Cyrus
+Party in the U.S.A.|Miley Cyrus
+Houdini|Dua Lipa
+Levitating|Dua Lipa
+Don't Start Now|Dua Lipa
+New Rules|Dua Lipa
+Uptown Funk|Mark Ronson ft. Bruno Mars
+Rolling in the Deep|Adele
+Someone Like You|Adele
+Hello|Adele
+Set Fire to the Rain|Adele
+Skyfall|Adele
+Someone You Loved|Lewis Capaldi
+Before You Go|Lewis Capaldi
+Stay|The Kid LAROI & Justin Bieber
+Sorry|Justin Bieber
+Love Yourself|Justin Bieber
+Peaches|Justin Bieber
+Baby|Justin Bieber
+As It Was|Harry Styles
+Watermelon Sugar|Harry Styles
+Sign of the Times|Harry Styles
+Late Night Talking|Harry Styles
+drivers license|Olivia Rodrigo
+good 4 u|Olivia Rodrigo
+vampire|Olivia Rodrigo
+traitor|Olivia Rodrigo
+Espresso|Sabrina Carpenter
+Please Please Please|Sabrina Carpenter
+Birds of a Feather|Billie Eilish
+Bad Guy|Billie Eilish
+Happier Than Ever|Billie Eilish
+Ocean Eyes|Billie Eilish
+Smells Like Teen Spirit|Nirvana
+Come As You Are|Nirvana
+Wonderwall|Oasis
+Don't Look Back in Anger|Oasis
+Bohemian Rhapsody|Queen
+Don't Stop Me Now|Queen
+Another One Bites the Dust|Queen
+We Will Rock You|Queen
+We Are the Champions|Queen
+Hotel California|Eagles
+Take It Easy|Eagles
+Dreams|Fleetwood Mac
+Go Your Own Way|Fleetwood Mac
+Everywhere|Fleetwood Mac
+Africa|Toto
+Rosanna|Toto
+Take On Me|a-ha
+The Sun Always Shines on T.V.|a-ha
+Sweet Dreams (Are Made of This)|Eurythmics
+Girls Just Want to Have Fun|Cyndi Lauper
+Time After Time|Cyndi Lauper
+Like a Prayer|Madonna
+Material Girl|Madonna
+Vogue|Madonna
+Like a Virgin|Madonna
+...Baby One More Time|Britney Spears
+Toxic|Britney Spears
+Oops!... I Did It Again|Britney Spears
+Crazy|Gnarls Barkley
+Hey Ya!|OutKast
+Lose Yourself|Eminem
+Without Me|Eminem
+Stan|Eminem
+In the End|Linkin Park
+Numb|Linkin Park
+What I've Done|Linkin Park
+Seven Nation Army|The White Stripes
+Mr. Brightside|The Killers
+Somebody Told Me|The Killers
+Use Somebody|Kings of Leon
+Sex on Fire|Kings of Leon
+Take Me to Church|Hozier
+Ho Hey|The Lumineers
+Riptide|Vance Joy
+I'm Yours|Jason Mraz
+Hey, Soul Sister|Train`.trim()
+};
+const songToTrack=(line,i,category)=>{const [title,artist]=line.split('|');return {id:`builtin-${category}-${i}`,category,title,artist,platform:'search',url:'',correct:title,wrong1:'',wrong2:'',wrong3:'',builtin:true}};
+function seedBuiltInSongs(){if(!data.gameBuiltInLoaded){const additions=[];for(const category of ['mjbruno','others'])builtInSongs[category].split('\n').forEach((line,i)=>additions.push(songToTrack(line,i,category)));data.gameTracks=[...additions,...data.gameTracks];data.gameBuiltInLoaded=true;save()}}
+seedBuiltInSongs();
+function renderGame(){
+ const own=data.gameTracks.filter(t=>t.category===gameCategory);const label=gameCategory==="mjbruno"?"Michael Jackson y Bruno Mars":"Los demás";
+ $("#gameCategoryTitle").textContent=label;$("#gameCount").textContent=own.length+" canciones";
+ $("#gameTrackList").innerHTML=own.length?own.map(t=>`<div class="list-item"><div><div class="list-title">${escapeHTML(t.title)}</div><div class="list-sub">${escapeHTML(t.artist)}${t.builtin?" · Biblioteca DAYFLOW":" · Personal"}</div></div><div class="row"><button class="btn small" data-play-game="${t.id}">Jugar</button>${t.builtin?'':`<button class="icon-btn" title="Eliminar" data-delete-game="${t.id}">×</button>`}</div></div>`).join(""):'<div class="empty">No hay canciones en esta categoría.</div>';
+ $("#gameSuggestions").innerHTML=`<p class="muted">Biblioteca precargada: ${own.length} canciones. Elige “Jugar” para escuchar una búsqueda de la canción y adivinar su título.</p>`;
+}
+function renderGamePlayer(t){activeGameTrack=t;const pool=data.gameTracks.filter(x=>x.category===gameCategory&&x.id!==t.id);const distractors=[...pool].sort(()=>Math.random()-.5).slice(0,3);const choices=[t,...distractors].sort(()=>Math.random()-.5);const correctIndex=choices.findIndex(x=>x.id===t.id);const query=encodeURIComponent(`${t.title} ${t.artist} official audio`);const media=`<div class="card" style="background:var(--surface);text-align:center"><p>Abre el audio y vuelve aquí para elegir el título.</p><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${query}">▶ Escuchar en YouTube</a><p class="tiny muted" style="margin-top:8px">Se abrirán resultados para esta canción; elige el audio oficial o del álbum.</p></div>`;
+ const opts=choices.map((o,i)=>({v:o.title,i,correct:i===correctIndex}));
+ activeGameTrack={...t,correctIndex};
+ $("#gamePlayer").innerHTML=`<div class="row between"><div><div class="eyebrow">ADIVINA LA CANCIÓN</div><h3 style="margin:6px 0">¿Qué canción está sonando?</h3><p>Artista: ${escapeHTML(t.artist)}</p></div><span class="badge">Puntos: ${gameScore}</span></div><div style="margin:14px 0">${media}</div><p style="margin-bottom:12px">Escucha y selecciona el título correcto:</p><div class="grid" id="gameAnswerOptions">${opts.map(o=>`<button class="quiz-option" data-game-answer="${o.i}">${escapeHTML(o.v)}</button>`).join("")}</div><div id="gameFeedback"></div>`;
+}
+function youtubeId(url){try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1).split("/")[0];if(u.hostname.includes("youtube.com")){if(u.pathname==="/watch")return u.searchParams.get("v");const m=u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/);return m?m[1]:null}}catch{}return null}
+function spotifyId(url){try{const u=new URL(url);if(!u.hostname.includes("spotify.com"))return null;const m=u.pathname.match(/track\/([A-Za-z0-9]+)/);return m?m[1]:null}catch{return null}}
+function renderAll(){
+  renderHome();renderSubjects();renderExams();renderSessions();renderCalendar();renderOther();renderGame();
+  $("#studySubjectCount").textContent=data.subjects.length;$("#studyExamCount").textContent=data.exams.length;$("#studySessionCount").textContent=data.sessions.length;$("#studyGoalDisplay").textContent=data.goal;$("#studyGoal").value=data.goal;
+  $("#userName").value=data.name||"";$("#wakeTime").value=data.wake||"07:00";$("#sleepTime").value=data.sleep||"22:30";$("#occupation").value=data.occupation||"Estudiante";
+}
+$("#dateLabel").textContent=new Intl.DateTimeFormat("es-CL",{weekday:"long",day:"numeric",month:"long"}).format(new Date()).toUpperCase();
+$("#navigation").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(b)showView(b.dataset.view)});
+$("#gameCategories").addEventListener("click",e=>{const b=e.target.closest("[data-game-category]");if(b){gameCategory=b.dataset.gameCategory;$("#gameCategories").querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));$("#gamePlayer").innerHTML='<div class="empty">Elige una canción de la lista para comenzar a jugar.</div>';renderGame()}});
+$("#gameTrackForm").addEventListener("submit",e=>{e.preventDefault();const platform=$("#gameSongPlatform").value,url=$("#gameSongUrl").value.trim();if(platform==="youtube"&&!youtubeId(url)){toast("Pega un enlace válido de YouTube");return}if(platform==="spotify"&&!spotifyId(url)){toast("Pega un enlace de canción de Spotify");return}data.gameTracks.push({id:Date.now(),category:gameCategory,title:$("#gameSongTitle").value.trim(),artist:$("#gameSongArtist").value.trim(),platform,url,correct:$("#gameCorrect").value.trim(),wrong1:$("#gameWrong1").value.trim(),wrong2:$("#gameWrong2").value.trim(),wrong3:$("#gameWrong3").value.trim()});e.target.reset();save();toast("Canción guardada en esta categoría")});
+document.addEventListener("click",e=>{const play=e.target.closest("[data-play-game]");if(play){const t=data.gameTracks.find(x=>x.id===+play.dataset.playGame);if(t)renderGamePlayer(t)}const del=e.target.closest("[data-delete-game]");if(del){data.gameTracks=data.gameTracks.filter(x=>x.id!==+del.dataset.deleteGame);save()}const ans=e.target.closest("[data-game-answer]");if(ans&&activeGameTrack){const ok=+ans.dataset.gameAnswer===activeGameTrack.correctIndex;$("#gameAnswerOptions").querySelectorAll("button").forEach(b=>b.disabled=true);if(ok)gameScore++;$("#gameFeedback").innerHTML=`<div class="feedback ${ok?"good":"bad"}">${ok?"¡Correcto! +1 punto.":"No era esa. La respuesta correcta era: "+escapeHTML(activeGameTrack.title)} </div>`;const badge=$("#gamePlayer .badge");if(badge)badge.textContent="Puntos: "+gameScore}});
+document.addEventListener("click",e=>{
+  const go=e.target.closest("[data-go]");if(go)showView(go.dataset.go);
+  const st=e.target.closest("[data-study-tab]");if(st)setStudyTab(st.dataset.studyTab);
+  const task=e.target.closest("[data-task]");if(task){data.tasks[+task.dataset.task].done=task.checked;save()}
+  const editTask=e.target.closest("[data-edit-task]");if(editTask){const i=+editTask.dataset.editTask;const value=prompt("Editar actividad",data.tasks[i].name);if(value&&value.trim()){data.tasks[i].name=value.trim();save()}}
+  const deleteTask=e.target.closest("[data-delete-task]");if(deleteTask){data.tasks.splice(+deleteTask.dataset.deleteTask,1);save()}
+  const deleteGoal=e.target.closest("[data-delete-goal]");if(deleteGoal){data.financeGoals=data.financeGoals.filter(g=>g.id!==+deleteGoal.dataset.deleteGoal);save()}
+  const addSaving=e.target.closest("[data-add-saving]");if(addSaving){const g=data.financeGoals.find(x=>x.id===+addSaving.dataset.addSaving);const amount=Number(prompt("¿Cuánto dinero vas a añadir? (CLP)","1000"));if(Number.isFinite(amount)&&amount>0){g.current=Math.min(+g.target,(+g.current||0)+amount);save();toast("Ahorro actualizado")}}
+  const ds=e.target.closest("[data-delete-subject]");if(ds){data.subjects=data.subjects.filter(s=>s.id!==+ds.dataset.deleteSubject);save()}
+  const de=e.target.closest("[data-delete-exam]");if(de){data.exams=data.exams.filter(s=>s.id!==+de.dataset.deleteExam);save()}
+  const dse=e.target.closest("[data-delete-session]");if(dse){data.sessions=data.sessions.filter(s=>s.id!==+dse.dataset.deleteSession);save()}
+  const se=e.target.closest("[data-session]");if(se){const s=data.sessions.find(x=>x.id===+se.dataset.session);s.done=se.checked;save()}
+  const dm=e.target.closest("[data-delete-meal]");if(dm){data.meals.splice(+dm.dataset.deleteMeal,1);save()}
+  const da=e.target.closest("[data-delete-activity]");if(da){data.activities.splice(+da.dataset.deleteActivity,1);save()}
+  const dh=e.target.closest("[data-habit]");if(dh){data.habits[+dh.dataset.habit].done=dh.checked;save()}
+  const dp=e.target.closest("[data-add-habit-preset]");if(dp){const name=habitPresets[+dp.dataset.addHabitPreset];if(!data.habits.some(h=>h.name.toLowerCase()===name.toLowerCase())){data.habits.push({name,done:false});save();toast("Hábito añadido")}}
+  const delh=e.target.closest("[data-delete-habit]");if(delh){data.habits.splice(+delh.dataset.deleteHabit,1);save()}
+  const qo=e.target.closest("[data-answer]");if(qo){$$("[data-answer]").forEach(b=>b.classList.remove("selected"));qo.classList.add("selected");const correct=qo.dataset.answer==="a";$("#quizFeedback").innerHTML=`<div class="feedback ${correct?"good":"bad"}">${correct?"¡Correcto!":"No es correcto."} La búsqueda de nuevas rutas comerciales fue uno de los principales motivos de los viajes de exploración europeos.</div>`;$("#quizScore").textContent=correct?"1 / 1":"0 / 1"}
+});
+$("#taskForm").addEventListener("submit",e=>{e.preventDefault();data.tasks.push({name:$("#taskInput").value.trim(),done:false});$("#taskInput").value="";save()});
+$("#subjectForm").addEventListener("submit",e=>{e.preventDefault();data.subjects.push({id:Date.now(),name:$("#subjectName").value.trim(),teacher:$("#subjectTeacher").value.trim(),topics:[]});e.target.reset();save();toast("Materia creada")});
+$("#addTopicBtn").addEventListener("click",()=>{const s=data.subjects.find(x=>String(x.id)===$("#topicSubject").value);const chapter=$("#chapterName").value.trim(),topic=$("#topicName").value.trim();if(!s||!chapter||!topic){toast("Completa materia, capítulo y tema");return}s.topics.push({chapter,topic,mastery:0});$("#chapterName").value="";$("#topicName").value="";save();toast("Tema añadido")});
+$("#examForm").addEventListener("submit",e=>{e.preventDefault();data.exams.push({id:Date.now(),name:$("#examName").value.trim(),subjectId:$("#examSubject").value,date:$("#examDate").value,priority:$("#examPriority").value,content:$("#examContent").value.trim()});e.target.reset();save();toast("Examen registrado")});
+$("#sessionForm").addEventListener("submit",e=>{e.preventDefault();const item={id:Date.now(),subjectId:$("#sessionSubject").value,date:$("#sessionDate").value,time:$("#sessionTime").value,duration:+$("#sessionDuration").value,topic:$("#sessionTopic").value.trim(),done:false};if(!item.date){toast("Selecciona una fecha");return}data.sessions.push(item);e.target.reset();$("#sessionDate").value=today();save();toast("Sesión programada")});
+$("#studyGoal").addEventListener("change",e=>{data.goal=Math.max(15,Math.min(600,+e.target.value||120));save()});
+$("#autoPlan").addEventListener("click",()=>{
+  if(!data.subjects.length){toast("Primero añade materias");return}
+  const goal=Math.max(15,+data.goal||120),count=Math.min(data.subjects.length,Math.ceil(goal/30)),duration=Math.max(15,Math.floor(goal/count/5)*5);
+  const examSubjects=[...new Set(data.exams.filter(e=>e.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)).map(e=>String(e.subjectId)))];
+  const ordered=[...data.subjects].sort((a,b)=>examSubjects.indexOf(String(a.id))===-1?1:examSubjects.indexOf(String(b.id))===-1?-1:examSubjects.indexOf(String(a.id))-examSubjects.indexOf(String(b.id)));
+  const start=new Date();start.setDate(start.getDate()+1);let added=0;
+  ordered.slice(0,count).forEach((s,i)=>{const d=new Date(start);d.setDate(d.getDate()+i);const date=d.toISOString().slice(0,10);if(!data.sessions.some(x=>x.date===date&&String(x.subjectId)===String(s.id))){data.sessions.push({id:Date.now()+i,subjectId:s.id,date,time:"16:00",duration,topic:s.topics[0]?.topic||"Repaso general",done:false});added++}});
+  save();setStudyTab("sessions");toast(added?`Propuesta creada: ${added} sesiones. Revisa el calendario.`:"Ya tienes sesiones para esos días.")
+});
+$("#mealForm").addEventListener("submit",e=>{e.preventDefault();data.meals.push({name:$("#mealName").value.trim(),time:$("#mealTime").value});e.target.reset();save()});
+$("#mealPlanDays").addEventListener("click",e=>{const b=e.target.closest("[data-meal-day]");if(b){selectedMealDay=+b.dataset.mealDay;renderMealPlan()}});
+$("#useMealPlan").addEventListener("click",()=>{data.meals=mealPlans[selectedMealDay].map(m=>({...m}));save();toast("Plan añadido. Puedes editarlo o quitar comidas.")});
+$("#activityForm").addEventListener("submit",e=>{e.preventDefault();data.activities.push({name:$("#activityName").value.trim(),duration:+$("#activityDuration").value,date:today()});e.target.reset();save()});
+$("#financeGoalForm").addEventListener("submit",e=>{e.preventDefault();data.financeGoals=data.financeGoals||[];data.financeGoals.push({id:Date.now(),name:$("#financeGoalName").value.trim(),target:+$("#financeGoalTarget").value,current:+$("#financeGoalCurrent").value||0});e.target.reset();$("#financeGoalCurrent").value=0;save();toast("Meta de ahorro creada")});
+$("#newQuote").addEventListener("click",()=>{$("#spendingQuote").textContent=quotes[Math.floor(Math.random()*quotes.length)]});
+$("#navigation").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(b&&b.dataset.view==="activity"){selectedRoutine=null;renderRoutine()}});
+document.addEventListener("click",e=>{const r=e.target.closest("[data-routine]");if(r){stopTimer();selectedRoutine=r.dataset.routine;exerciseIndex=0;timerSeconds=0;renderRoutine()}});
+$("#habitForm").addEventListener("submit",e=>{e.preventDefault();data.habits.push({name:$("#habitName").value.trim(),done:false});e.target.reset();save()});
+$("#settingsForm").addEventListener("submit",e=>{e.preventDefault();data.name=$("#userName").value.trim()||"Alex";data.wake=$("#wakeTime").value;data.sleep=$("#sleepTime").value;data.occupation=$("#occupation").value;save();toast("Preferencias guardadas")});
+$("#addCalendarBtn").addEventListener("click",()=>{showView("studies");setStudyTab("sessions");toast("Puedes añadir sesiones desde Estudios")});
+$("#sessionDate").value=today();
+renderAll();renderMealPlan();renderGame();
+</script>
+</body>
+</html>
