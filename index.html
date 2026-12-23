@@ -109,7 +109,7 @@
   <main>
     <header class="topbar">
       <div><div class="eyebrow" id="dateLabel">TU ESPACIO PERSONAL</div><h1 id="pageTitle">Un día a tu manera.</h1><p id="pageSubtitle">Todo lo que necesitas, en un solo lugar.</p></div>
-      <div class="avatar" id="avatar">A</div>
+      <div class="row"><div class="avatar" id="avatar">A</div></div>
     </header>
 
     <section class="view active" id="view-home">
@@ -197,7 +197,7 @@
         <div class="row between"><div><h3>Conectar Spotify</h3><p id="spotifyStatus">Inicia sesión para reproducir las canciones directamente.</p></div><button class="btn" id="spotifyLogin">Iniciar sesión en Spotify</button></div>
         <div class="tiny muted" style="margin-top:10px">La reproducción directa requiere Spotify Premium y que el Client ID de tu aplicación esté configurado en el código.</div>
       </div>
-      <div class="tabs" id="gameCategories"><button class="tab active" data-game-category="mjbruno">Michael Jackson + Bruno Mars (100)</button></div>
+      <div class="tabs" id="gameCategories"><button class="tab active" data-game-category="mjbruno">Michael Jackson + Bruno Mars (100)</button><button class="tab" data-game-category="others">Otros artistas (100)</button></div>
       <div class="card"><div class="row between"><div><h3 id="gameCategoryTitle">Michael Jackson + Bruno Mars</h3><p id="gamePackageDescription">70 canciones populares de Michael Jackson y 30 de Bruno Mars.</p></div><span class="badge" id="gameCount">100 canciones</span></div>
         <div class="row" style="margin-top:14px;flex-wrap:wrap"><button class="btn" id="gameStart" disabled>Jugar paquete aleatorio</button><button class="btn secondary" id="gameStop" disabled>Detener</button><span class="badge" id="gameScoreBadge">Puntos: 0</span></div>
         <div id="gamePlayer" style="margin-top:18px"><div class="empty">Conecta Spotify y pulsa “Jugar paquete aleatorio”.</div></div>
@@ -215,7 +215,7 @@
     </section>
     <section class="view" id="view-habits"><div class="section-head"><div><h2>Hábitos</h2><p>Pequeños pasos, constancia real.</p></div></div><div class="card"><h3>Hábitos comunes</h3><p>Agrega solo los que te sirvan. No tienes que hacerlos todos.</p><div id="habitPresets" class="list" style="margin-top:12px"></div></div><div class="card" style="margin-top:16px"><h3>Mis hábitos</h3><div id="habitList"></div><form id="habitForm" class="row" style="margin-top:12px"><input id="habitName" placeholder="Añadir un hábito..." required><button class="btn">+</button></form></div></section>
     <section class="view" id="view-progress"><div class="section-head"><div><h2>Mi progreso</h2><p>Una mirada a tus actividades y objetivos.</p></div></div><div class="grid stats"><div class="card"><div class="stat-label">Tareas completadas</div><div class="stat-number" id="progressDone">0</div></div><div class="card"><div class="stat-label">Materias registradas</div><div class="stat-number" id="progressSubjects">0</div></div><div class="card"><div class="stat-label">Sesiones realizadas</div><div class="stat-number" id="progressSessions">0</div></div><div class="card"><div class="stat-label">Hábitos</div><div class="stat-number" id="progressHabits">0</div></div></div><div class="card"><h3>Tu avance diario</h3><div class="stat-number" id="progressPercent">0%</div><div class="progress"><span id="progressBar" style="width:0%"></span></div></div></section>
-    <section class="view" id="view-settings"><div class="section-head"><div><h2>Configuración</h2><p>Adapta DAYFLOW a tu rutina.</p></div></div><div class="card"><form id="settingsForm" class="grid"><label>Tu nombre<input id="userName" placeholder="¿Cómo te llamas?"></label><div class="form-grid"><label>Hora de despertar<input id="wakeTime" type="time" value="07:00"></label><label>Hora de dormir<input id="sleepTime" type="time" value="22:30"></label></div><label>Ocupación<select id="occupation"><option>Estudiante</option><option>Universitario/a</option><option>Trabajador/a</option><option>Trabajo y estudio</option><option>Otra</option></select></label><button class="btn">Guardar preferencias</button></form><p style="margin-top:15px">Tus datos de DAYFLOW se guardan en este dispositivo y solo tú puedes acceder desde este navegador.</p></div></section>
+    <section class="view" id="view-settings"><div class="section-head"><div><h2>Configuración</h2><p>Adapta DAYFLOW a tu rutina.</p></div></div><div class="card"><form id="settingsForm" class="grid"><label>Tu nombre<input id="userName" placeholder="¿Cómo te llamas?"></label><div class="form-grid"><label>Hora de despertar<input id="wakeTime" type="time" value="07:00"></label><label>Hora de dormir<input id="sleepTime" type="time" value="22:30"></label></div><label>Ocupación<select id="occupation"><option>Estudiante</option><option>Universitario/a</option><option>Trabajador/a</option><option>Trabajo y estudio</option><option>Otra</option></select></label><button class="btn">Guardar preferencias</button></form><p style="margin-top:15px">Los datos de esta demo se guardan localmente en este navegador. No se sincronizan entre dispositivos.</p></div></section>
   </main>
 </div>
 <div class="toast" id="toast"></div>
@@ -224,7 +224,6 @@
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const today=()=>new Date().toISOString().slice(0,10);
-
 const defaultData={
   name:"Alex",wake:"07:00",sleep:"22:30",occupation:"Estudiante",goal:120,
   tasks:[{name:"Revisar agenda",done:false},{name:"Organizar prioridades",done:false}],
@@ -241,7 +240,7 @@ const defaultData={
 const DEVICE_KEY='dayflow-device-id';
 let deviceId=localStorage.getItem(DEVICE_KEY);
 if(!deviceId){deviceId=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem(DEVICE_KEY,deviceId)}
-let DATA_KEY='dayflow-data:'+deviceId;
+const DATA_KEY='dayflow-data:'+deviceId;
 let data;
 try{const stored=localStorage.getItem(DATA_KEY)??localStorage.getItem('dayflow-data');data={...defaultData,...JSON.parse(stored||'{}')}}catch{data={...defaultData}}
 data.financeGoals=data.financeGoals||[];data.activities=data.activities||[];data.tasks=data.tasks||[];data.gameTracks=data.gameTracks||[];
@@ -378,8 +377,8 @@ Provenza|Karol G
 `.trim()
 };
 function parseBuiltIn(category){return builtInSongs[category].split('\n').map((line,i)=>{const [title,artist]=line.split('|');return {id:`${category}-${i}`,category,title,artist,builtin:true}})}
-function gamePackage(){gameCategory='mjbruno';return parseBuiltIn('mjbruno')}
-function renderGame(){const n=gamePackage().length;$('#gameCount').textContent=n+' canciones';$('#gameCategoryTitle').textContent='Michael Jackson + Bruno Mars';$('#gamePackageDescription').textContent='70 canciones populares de Michael Jackson y 30 de Bruno Mars.';$('#gameStart').disabled=!spotifyToken||!spotifyReady||!spotifyDeviceId;$('#gameScoreBadge').textContent='Puntos: '+gameScore}
+function gamePackage(){return parseBuiltIn(gameCategory)}
+function renderGame(){const n=gamePackage().length;$('#gameCount').textContent=n+' canciones';$('#gameCategoryTitle').textContent=gameCategory==='mjbruno'?'Michael Jackson + Bruno Mars':'Otros artistas';$('#gamePackageDescription').textContent=gameCategory==='mjbruno'?'70 canciones de Michael Jackson y 30 de Bruno Mars.':'100 canciones populares de distintos artistas y épocas.';$('#gameStart').disabled=!spotifyToken||!spotifyReady||!spotifyDeviceId;$('#gameScoreBadge').textContent='Puntos: '+gameScore}
 function randomize(a){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
 function nextRandomSong(pack){if(gameDeckCategory!==gameCategory||gameDeck.length===0){gameDeck=randomize(pack);gameDeckCategory=gameCategory}return gameDeck.pop()}
 function base64url(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
@@ -456,9 +455,6 @@ $("#habitForm").addEventListener("submit",e=>{e.preventDefault();data.habits.pus
 $("#settingsForm").addEventListener("submit",e=>{e.preventDefault();data.name=$("#userName").value.trim()||"Alex";data.wake=$("#wakeTime").value;data.sleep=$("#sleepTime").value;data.occupation=$("#occupation").value;save();toast("Preferencias guardadas")});
 $("#addCalendarBtn").addEventListener("click",()=>{showView("studies");setStudyTab("sessions");toast("Puedes añadir sesiones desde Estudios")});
 $("#sessionDate").value=today();
-
-
-
 renderAll();renderMealPlan();renderGame();
 </script>
 </body>
