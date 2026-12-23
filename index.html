@@ -82,6 +82,12 @@
     .toast{position:fixed;bottom:22px;right:22px;background:#292824;color:white;padding:12px 17px;border-radius:12px;font-size:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
     @media(max-width:950px){.app{grid-template-columns:1fr}aside{position:sticky;top:0;z-index:5;padding:12px 15px;gap:10px}.brand{display:flex;align-items:center;gap:10px}.brand-name{font-size:19px}.brand-sub{display:none}.nav-label,.side-note{display:none}nav{display:flex;overflow-x:auto;padding-bottom:2px}.nav-btn{white-space:nowrap;padding:9px 11px;font-size:11px}.nav-btn .ico{font-size:14px}main{padding:23px 17px}.mobile-menu{display:block}}
     @media(max-width:650px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.topbar{margin-bottom:22px}.card{padding:16px}.section-head{margin-top:22px}}
+
+    .game-card{max-width:760px;text-align:center;padding:34px}
+    .game-card h2{font-size:26px;margin:12px 0}
+    .game-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+    .game-answer{margin:20px auto;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft);max-width:440px;font-weight:700}
+    .game-score{margin-top:24px}.muted{color:var(--muted);font-size:13px}
   </style>
 </head>
 <body>
@@ -94,12 +100,12 @@
         <button class="nav-btn active" data-view="home"><span class="ico">⌂</span>Inicio</button>
         <button class="nav-btn" data-view="calendar"><span class="ico">▦</span>Mi calendario</button>
         <button class="nav-btn" data-view="studies"><span class="ico">▤</span>Estudios</button>
-        <button class="nav-btn" data-view="games"><span class="ico">🎮</span>Juegos</button>
         <button class="nav-btn" data-view="meals"><span class="ico">◒</span>Alimentación</button>
         <button class="nav-btn" data-view="activity"><span class="ico">⌁</span>Actividad</button>
         <button class="nav-btn" data-view="finance"><span class="ico">＄</span>Finanzas</button>
         <button class="nav-btn" data-view="habits"><span class="ico">↻</span>Hábitos</button>
         <button class="nav-btn" data-view="progress"><span class="ico">⌁</span>Progreso</button>
+        <button class="nav-btn" data-view="game"><span class="ico">♫</span>Juego Spotify</button>
         <button class="nav-btn" data-view="settings"><span class="ico">⚙</span>Configuración</button>
       </nav>
     </div>
@@ -189,21 +195,6 @@
       </div>
     </section>
 
-
-    <section class="view" id="view-games">
-      <div class="section-head"><div><h2>Zona de juegos</h2><p>Escucha una canción sin ver su nombre y adivina cuál es.</p></div><span class="badge">PLAY</span></div>
-      <div class="card" style="background:var(--dark);color:#f4f1ea;border:0"><div class="eyebrow" style="color:#bdb8ad">RETO MUSICAL</div><h2 style="font-size:25px;margin:8px 0;color:white">Adivina la canción</h2><p style="color:#d0cbc1">El juego reproduce una canción al azar de tu paquete. El título y el artista permanecen ocultos hasta responder.</p></div>
-      <div class="card" style="margin-top:16px">
-        <div class="row between"><div><h3>Conectar Spotify</h3><p id="spotifyStatus">Inicia sesión para reproducir las canciones directamente.</p></div><button class="btn" id="spotifyLogin">Iniciar sesión en Spotify</button></div>
-        <div class="tiny muted" style="margin-top:10px">La reproducción directa requiere Spotify Premium y que el Client ID de tu aplicación esté configurado en el código.</div>
-      </div>
-      <div class="tabs" id="gameCategories"><button class="tab active" data-game-category="mjbruno">Michael Jackson + Bruno Mars (100)</button><button class="tab" data-game-category="others">Otros artistas (100)</button></div>
-      <div class="card"><div class="row between"><div><h3 id="gameCategoryTitle">Michael Jackson + Bruno Mars</h3><p id="gamePackageDescription">70 canciones populares de Michael Jackson y 30 de Bruno Mars.</p></div><span class="badge" id="gameCount">100 canciones</span></div>
-        <div class="row" style="margin-top:14px;flex-wrap:wrap"><button class="btn" id="gameStart" disabled>Jugar paquete aleatorio</button><button class="btn secondary" id="gameStop" disabled>Detener</button><span class="badge" id="gameScoreBadge">Puntos: 0</span></div>
-        <div id="gamePlayer" style="margin-top:18px"><div class="empty">Conecta Spotify y pulsa “Jugar paquete aleatorio”.</div></div>
-      </div>
-      <div class="card" style="margin-top:16px"><h3>Cómo funciona</h3><p>DAYFLOW elige una canción al azar del paquete, la busca en Spotify y la reproduce sin mostrar el título ni el artista. Después aparecen cuatro opciones. El nombre real solo se revela cuando respondes.</p></div>
-    </section>
     <section class="view" id="view-meals"><div class="section-head"><div><h2>Alimentación</h2><p>Organiza tus comidas y horarios. Los planes son opcionales y editables.</p></div></div><div class="card"><h3>Planes semanales opcionales</h3><p>Elige un día para ver ideas de desayuno, almuerzo y cena. Puedes adaptar los platos a tus gustos y necesidades.</p><div class="tabs" id="mealPlanDays"><button class="tab active" data-meal-day="0">Lunes</button><button class="tab" data-meal-day="1">Martes</button><button class="tab" data-meal-day="2">Miércoles</button><button class="tab" data-meal-day="3">Jueves</button><button class="tab" data-meal-day="4">Viernes</button><button class="tab" data-meal-day="5">Sábado</button><button class="tab" data-meal-day="6">Domingo</button></div><div id="mealPlanPreview" class="list"></div><button class="btn soft" id="useMealPlan" style="margin-top:12px">Añadir este plan a mi agenda</button></div><div class="card" style="margin-top:16px"><h3>Mi plan personal</h3><div id="mealList"></div><form id="mealForm" class="form-grid" style="margin-top:15px"><label>Comida<input id="mealName" placeholder="Ej. Desayuno" required></label><label>Hora<input id="mealTime" type="time" value="08:00"></label><button class="btn" type="submit">Añadir comida</button></form></div></section>
     <section class="view" id="view-activity"><div class="section-head"><div><h2>Actividad</h2><p>Elige una rutina, sigue los ejercicios y registra lo que termines.</p></div></div>
       <div class="card"><h3>Elige tu nivel</h3><div class="routine-grid"><button class="routine-card" data-routine="light"><strong>🌿 Ligera</strong><span class="tiny muted">Para activar el cuerpo · 12–15 min</span></button><button class="routine-card" data-routine="normal"><strong>⚡ Normal</strong><span class="tiny muted">Un entrenamiento equilibrado · 18–20 min</span></button><button class="routine-card" data-routine="strong"><strong>🔥 Fuerte</strong><span class="tiny muted">Más exigente, con descansos · 22–25 min</span></button></div><div id="routineDetails" style="margin-top:16px"><div class="empty">Selecciona una rutina para ver los ejercicios.</div></div></div>
@@ -215,6 +206,19 @@
     </section>
     <section class="view" id="view-habits"><div class="section-head"><div><h2>Hábitos</h2><p>Pequeños pasos, constancia real.</p></div></div><div class="card"><h3>Hábitos comunes</h3><p>Agrega solo los que te sirvan. No tienes que hacerlos todos.</p><div id="habitPresets" class="list" style="margin-top:12px"></div></div><div class="card" style="margin-top:16px"><h3>Mis hábitos</h3><div id="habitList"></div><form id="habitForm" class="row" style="margin-top:12px"><input id="habitName" placeholder="Añadir un hábito..." required><button class="btn">+</button></form></div></section>
     <section class="view" id="view-progress"><div class="section-head"><div><h2>Mi progreso</h2><p>Una mirada a tus actividades y objetivos.</p></div></div><div class="grid stats"><div class="card"><div class="stat-label">Tareas completadas</div><div class="stat-number" id="progressDone">0</div></div><div class="card"><div class="stat-label">Materias registradas</div><div class="stat-number" id="progressSubjects">0</div></div><div class="card"><div class="stat-label">Sesiones realizadas</div><div class="stat-number" id="progressSessions">0</div></div><div class="card"><div class="stat-label">Hábitos</div><div class="stat-number" id="progressHabits">0</div></div></div><div class="card"><h3>Tu avance diario</h3><div class="stat-number" id="progressPercent">0%</div><div class="progress"><span id="progressBar" style="width:0%"></span></div></div></section>
+    <section class="view" id="view-game">
+      <div class="section-head"><div><h2>Adivina la canción</h2><p>Escucha una canción en Spotify y demuestra cuánto sabes de música.</p></div></div>
+      <div class="card game-card">
+        <div class="eyebrow">JUEGO MUSICAL</div>
+        <h2 id="gamePrompt">¿Reconoces esta canción?</h2>
+        <p id="gameStatus">Pulsa «Nueva canción» para empezar.</p>
+        <div class="game-actions"><button class="btn" id="newSongBtn">♫ Nueva canción</button><button class="btn secondary" id="spotifySongBtn" disabled>Escuchar en Spotify ↗</button></div>
+        <div id="gameAnswer" class="game-answer" hidden></div>
+        <div class="game-actions"><button class="btn secondary" id="revealSongBtn" disabled>Revelar respuesta</button><button class="btn secondary" id="correctSongBtn" disabled>¡La adiviné!</button><button class="btn secondary" id="nextSongBtn" disabled>Siguiente canción</button></div>
+        <p class="game-score">Aciertos: <strong id="gameScore">0</strong> · Canciones jugadas: <strong id="gamePlayed">0</strong></p>
+        <p class="muted">La canción se abre en Spotify para que la escuches. Vuelve a DAYFLOW y revela la respuesta cuando quieras.</p>
+      </div>
+    </section>
     <section class="view" id="view-settings"><div class="section-head"><div><h2>Configuración</h2><p>Adapta DAYFLOW a tu rutina.</p></div></div><div class="card"><form id="settingsForm" class="grid"><label>Tu nombre<input id="userName" placeholder="¿Cómo te llamas?"></label><div class="form-grid"><label>Hora de despertar<input id="wakeTime" type="time" value="07:00"></label><label>Hora de dormir<input id="sleepTime" type="time" value="22:30"></label></div><label>Ocupación<select id="occupation"><option>Estudiante</option><option>Universitario/a</option><option>Trabajador/a</option><option>Trabajo y estudio</option><option>Otra</option></select></label><button class="btn">Guardar preferencias</button></form><p style="margin-top:15px">Los datos de esta demo se guardan localmente en este navegador. No se sincronizan entre dispositivos.</p></div></section>
   </main>
 </div>
@@ -234,23 +238,18 @@ const defaultData={
     {id:4,name:"Lenguaje",teacher:"",topics:[]}
   ],
   exams:[],sessions:[],meals:[{name:"Desayuno",time:"08:00"},{name:"Almuerzo",time:"13:30"},{name:"Cena",time:"20:00"}],
-  activities:[],habits:[],financeGoals:[],gameTracks:[]
+  activities:[],habits:[],financeGoals:[]
 };
-// Cada navegador/dispositivo obtiene un espacio local propio. No se envían datos personales a un servidor compartido.
-const DEVICE_KEY='dayflow-device-id';
-let deviceId=localStorage.getItem(DEVICE_KEY);
-if(!deviceId){deviceId=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem(DEVICE_KEY,deviceId)}
-const DATA_KEY='dayflow-data:'+deviceId;
 let data;
-try{const stored=localStorage.getItem(DATA_KEY)??localStorage.getItem('dayflow-data');data={...defaultData,...JSON.parse(stored||'{}')}}catch{data={...defaultData}}
-data.financeGoals=data.financeGoals||[];data.activities=data.activities||[];data.tasks=data.tasks||[];data.gameTracks=data.gameTracks||[];
-function save(){localStorage.setItem(DATA_KEY,JSON.stringify(data));renderAll()}
+try{data={...defaultData,...JSON.parse(localStorage.getItem("dayflow-data")||"{}")}}catch{data={...defaultData}}
+data.financeGoals=data.financeGoals||[];data.activities=data.activities||[];data.tasks=data.tasks||[];
+function save(){localStorage.setItem("dayflow-data",JSON.stringify(data));renderAll()}
 function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2300)}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function showView(name){
   $$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
   $$(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
-  const titles={home:["Un día a tu manera.","Todo lo que necesitas, en un solo lugar."],calendar:["Tu calendario.","Tus compromisos y espacios disponibles."],studies:["Tu espacio académico.","Aprende, repasa y prepárate con tiempo."],meals:["Alimentación.","Organiza tus comidas."],activity:["Muévete a tu ritmo.","Actividad y descanso."],finance:["Cuida tu dinero.","Ahorra con intención y evita gastos impulsivos."],habits:["Construye tus hábitos.","La constancia empieza con pequeños pasos."],progress:["Mira cuánto avanzas.","Tu progreso, sin comparaciones."],settings:["Tu configuración.","Haz que DAYFLOW se adapte a ti."],games:["Zona de juegos.","Escucha, adivina y suma puntos."]};
+  const titles={home:["Un día a tu manera.","Todo lo que necesitas, en un solo lugar."],calendar:["Tu calendario.","Tus compromisos y espacios disponibles."],studies:["Tu espacio académico.","Aprende, repasa y prepárate con tiempo."],meals:["Alimentación.","Organiza tus comidas."],activity:["Muévete a tu ritmo.","Actividad y descanso."],finance:["Cuida tu dinero.","Ahorra con intención y evita gastos impulsivos."],habits:["Construye tus hábitos.","La constancia empieza con pequeños pasos."],progress:["Mira cuánto avanzas.","Tu progreso, sin comparaciones."],settings:["Tu configuración.","Haz que DAYFLOW se adapte a ti."],game:["Un descanso musical.","Pon a prueba tu oído con Spotify."]};
   $("#pageTitle").textContent=titles[name][0];$("#pageSubtitle").textContent=titles[name][1];
 }
 function setStudyTab(tab){$$("[data-study-tab]").forEach(b=>b.classList.toggle("active",b.dataset.studyTab===tab));$$(".study-panel").forEach(p=>p.hidden=p.id!=="study-"+tab)}
@@ -337,78 +336,13 @@ function formatTime(n){return `${String(Math.floor(n/60)).padStart(2,"0")}:${Str
 function startTimer(){const item=routines[selectedRoutine].items[exerciseIndex];if(item[2]!=="seg"){toast("Este ejercicio se cuenta por repeticiones");return}if(timerInterval){stopTimer();$("#timerStart").textContent="Continuar";return}if(timerSeconds<=0)timerSeconds=item[1];$("#timerStart").textContent="Pausar";timerInterval=setInterval(()=>{timerSeconds--;$("#exerciseTimer").textContent=formatTime(timerSeconds);if(timerSeconds<=0){stopTimer();$("#timerStart").textContent="Iniciar de nuevo";$("#timerHint").textContent="¡Tiempo! Descansa si lo necesitas y pasa al siguiente.";toast("¡Ejercicio terminado!")}},1000)}
 function nextExercise(){stopTimer();const r=routines[selectedRoutine];if(exerciseIndex<r.items.length-1){exerciseIndex++;timerSeconds=0;renderRoutine();}else{const duration=Math.max(1,Math.round(r.items.reduce((a,x)=>a+(x[2]==="seg"?x[1]:35),0)/60));data.activities.push({name:"Rutina "+r.label,duration,date:today(),level:r.label,completed:true});save();selectedRoutine=null;exerciseIndex=0;timerSeconds=0;renderRoutine();toast("¡Rutina completada y guardada en tu actividad!")}}
 
-let gameCategory="mjbruno",activeGameTrack=null,gameScore=0,spotifyToken=null,spotifyPlayer=null,spotifyDeviceId=null,gameRoundBusy=false,gameDeck=[],gameDeckCategory="",spotifyReady=false;
-const SPOTIFY_CLIENT_ID="9c76d2cbd5094b2b96dc9725aa8809b4";
-const SPOTIFY_REDIRECT_URI="https://neiraprox.github.io/DAYFLOW-2.0/";
-const SPOTIFY_SCOPES="streaming user-read-email user-read-private user-modify-playback-state user-read-playback-state user-read-currently-playing";
-const TOKEN_KEY='dayflow_spotify_auth:'+deviceId;
-const builtInSongs={
-mjbruno:`Billie Jean|Michael Jackson
-Beat It|Michael Jackson
-Thriller|Michael Jackson
-Smooth Criminal|Michael Jackson
-Man in the Mirror|Michael Jackson
-The Way You Make Me Feel|Michael Jackson
-Bad|Michael Jackson
-Black or White|Michael Jackson
-Rock with You|Michael Jackson
-Don't Stop 'Til You Get Enough|Michael Jackson
-Human Nature|Michael Jackson
-P.Y.T. (Pretty Young Thing)|Michael Jackson
-Wanna Be Startin' Somethin'|Michael Jackson
-Remember the Time|Michael Jackson
-You Are Not Alone|Michael Jackson
-Earth Song|Michael Jackson
-They Don't Care About Us|Michael Jackson
-Heal the World|Michael Jackson
-Dirty Diana|Michael Jackson
-Another Part of Me|Michael Jackson
-Leave Me Alone|Michael Jackson
-Liberian Girl|Michael Jackson
-I Just Can't Stop Loving You|Michael Jackson
-Bad|Michael Jackson
-Who Is It|Michael Jackson
-Whenever, Wherever|Shakira
-Despacito|Luis Fonsi ft. Daddy Yankee
-Tití Me Preguntó|Bad Bunny
-Gasolina|Daddy Yankee
-Danza Kuduro|Don Omar ft. Lucenzo
-Provenza|Karol G
-`.trim()
-};
-function parseBuiltIn(category){return builtInSongs[category].split('\n').map((line,i)=>{const [title,artist]=line.split('|');return {id:`${category}-${i}`,category,title,artist,builtin:true}})}
-function gamePackage(){return parseBuiltIn(gameCategory)}
-function renderGame(){const n=gamePackage().length;$('#gameCount').textContent=n+' canciones';$('#gameCategoryTitle').textContent=gameCategory==='mjbruno'?'Michael Jackson + Bruno Mars':'Otros artistas';$('#gamePackageDescription').textContent=gameCategory==='mjbruno'?'70 canciones de Michael Jackson y 30 de Bruno Mars.':'100 canciones populares de distintos artistas y épocas.';$('#gameStart').disabled=!spotifyToken||!spotifyReady||!spotifyDeviceId;$('#gameScoreBadge').textContent='Puntos: '+gameScore}
-function randomize(a){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
-function nextRandomSong(pack){if(gameDeckCategory!==gameCategory||gameDeck.length===0){gameDeck=randomize(pack);gameDeckCategory=gameCategory}return gameDeck.pop()}
-function base64url(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-function saveSpotifyAuth(auth){sessionStorage.setItem(TOKEN_KEY,JSON.stringify(auth));spotifyToken=auth.access_token}
-function readSpotifyAuth(){try{return JSON.parse(sessionStorage.getItem(TOKEN_KEY)||'null')}catch{return null}}
-async function spotifyLogin(){if(!SPOTIFY_CLIENT_ID){toast('Falta configurar el Client ID');return}const verifier=Array.from(crypto.getRandomValues(new Uint8Array(64)),b=>('0'+b.toString(16)).slice(-2)).join('');sessionStorage.setItem('spotify_pkce_verifier',verifier);const challenge=base64url(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)));const params=new URLSearchParams({client_id:SPOTIFY_CLIENT_ID,response_type:'code',redirect_uri:SPOTIFY_REDIRECT_URI,code_challenge_method:'S256',code_challenge:challenge,scope:SPOTIFY_SCOPES,show_dialog:'true'});location.href='https://accounts.spotify.com/authorize?'+params.toString()}
-async function refreshSpotifyToken(){const auth=readSpotifyAuth();if(!auth?.refresh_token)return false;const body=new URLSearchParams({client_id:SPOTIFY_CLIENT_ID,grant_type:'refresh_token',refresh_token:auth.refresh_token});const res=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});const next=await res.json();if(!res.ok)throw new Error(next.error_description||'La sesión de Spotify caducó. Vuelve a iniciar sesión.');saveSpotifyAuth({...auth,...next,refresh_token:next.refresh_token||auth.refresh_token,expires_at:Date.now()+(next.expires_in||3600)*1000});return true}
-async function ensureSpotifyToken(){let auth=readSpotifyAuth();if(!auth?.access_token)throw new Error('Inicia sesión en Spotify para continuar.');if(Date.now()>(auth.expires_at||0)-60000){await refreshSpotifyToken();auth=readSpotifyAuth()}spotifyToken=auth.access_token;return spotifyToken}
-async function spotifyApi(path,options={}){await ensureSpotifyToken();let res=await fetch('https://api.spotify.com/v1/'+path,{...options,headers:{Authorization:'Bearer '+spotifyToken,'Content-Type':'application/json',...(options.headers||{})}});if(res.status===401&&await refreshSpotifyToken()){res=await fetch('https://api.spotify.com/v1/'+path,{...options,headers:{Authorization:'Bearer '+spotifyToken,'Content-Type':'application/json',...(options.headers||{})}})}if(res.status===204)return null;const body=await res.json().catch(()=>({}));if(!res.ok)throw new Error(body.error?.message||`Spotify respondió ${res.status}`);return body}
-async function handleSpotifyCallback(){const params=new URLSearchParams(location.search),code=params.get('code');if(!code)return;const verifier=sessionStorage.getItem('spotify_pkce_verifier');if(!verifier)return;try{const body=new URLSearchParams({client_id:SPOTIFY_CLIENT_ID,grant_type:'authorization_code',code,redirect_uri:SPOTIFY_REDIRECT_URI,code_verifier:verifier});const res=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});const auth=await res.json();if(!res.ok)throw new Error(auth.error_description||'No se pudo iniciar sesión en Spotify');saveSpotifyAuth({...auth,expires_at:Date.now()+(auth.expires_in||3600)*1000});history.replaceState({},document.title,SPOTIFY_REDIRECT_URI);sessionStorage.removeItem('spotify_pkce_verifier');await initSpotifyPlayer()}catch(err){$('#spotifyStatus').textContent=err.message;$('#spotifyLogin').textContent='Volver a conectar'}}
-function loadSpotifySDK(){return new Promise((resolve,reject)=>{if(window.Spotify){resolve();return}window.onSpotifyWebPlaybackSDKReady=resolve;let script=document.querySelector('script[data-spotify-sdk]');if(!script){script=document.createElement('script');script.src='https://sdk.scdn.co/spotify-player.js';script.async=true;script.dataset.spotifySdk='1';script.onerror=()=>reject(new Error('No se pudo cargar el reproductor de Spotify. Revisa tu conexión o bloqueadores.'));document.head.appendChild(script)}setTimeout(()=>{if(!window.Spotify)reject(new Error('Spotify está tardando demasiado en cargar. Recarga e inténtalo otra vez.'))},15000)})}
-async function initSpotifyPlayer(){try{await ensureSpotifyToken();$('#spotifyStatus').textContent='Sesión iniciada. Cargando reproductor…';await loadSpotifySDK();if(spotifyPlayer){await spotifyPlayer.connect();return}const deviceLabel='DAYFLOW '+deviceId.slice(0,5);spotifyPlayer=new Spotify.Player({name:deviceLabel,getOAuthToken:async cb=>{try{await ensureSpotifyToken();cb(spotifyToken)}catch(e){$('#spotifyStatus').textContent=e.message}},volume:0.8});spotifyPlayer.addListener('ready',({device_id})=>{spotifyDeviceId=device_id;spotifyReady=true;$('#spotifyStatus').textContent='Spotify listo en este dispositivo. Ya puedes jugar.';$('#spotifyLogin').textContent='Spotify conectado';renderGame()});spotifyPlayer.addListener('not_ready',()=>{spotifyReady=false;$('#spotifyStatus').textContent='El reproductor se desconectó. Comprueba Spotify y vuelve a conectar.';renderGame()});spotifyPlayer.addListener('initialization_error',e=>{$('#spotifyStatus').textContent='Error al iniciar Spotify: '+e.message});spotifyPlayer.addListener('authentication_error',e=>{$('#spotifyStatus').textContent='Error de autorización: '+e.message;spotifyReady=false;renderGame()});spotifyPlayer.addListener('account_error',()=>{$('#spotifyStatus').textContent='La reproducción directa necesita Spotify Premium.';spotifyReady=false;renderGame()});spotifyPlayer.addListener('playback_error',e=>$('#spotifyStatus').textContent='Spotify no pudo reproducir esta canción: '+e.message);const connected=await spotifyPlayer.connect();if(!connected)throw new Error('Spotify no pudo conectar el reproductor. Pulsa Iniciar sesión otra vez.')}catch(err){$('#spotifyStatus').textContent=err.message;spotifyReady=false;renderGame()}}
-async function spotifySearchTrack(track){const q=encodeURIComponent(`track:"${track.title}" artist:"${track.artist}"`);const result=await spotifyApi(`search?q=${q}&type=track&limit=10`);const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');return result.tracks.items.find(t=>norm(t.name)===norm(track.title)&&t.artists.some(a=>norm(a.name)===norm(track.artist)))||null}
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function waitForSpotifyTrack(uri,timeout=12000){const started=Date.now();while(Date.now()-started<timeout){const state=await spotifyPlayer.getCurrentState().catch(()=>null);if(state?.track_window?.current_track?.uri===uri&&state.position>=0)return state;await wait(250)}throw new Error('Spotify no confirmó la canción. Prueba de nuevo o revisa el dispositivo de reproducción.')}
-async function startGameRound(){if(gameRoundBusy)return;if(!spotifyToken||!spotifyPlayer||!spotifyDeviceId||!spotifyReady){toast('Conecta Spotify en este dispositivo primero');return}gameRoundBusy=true;$('#gameStart').disabled=true;$('#gamePlayer').innerHTML='<div class="empty">Preparando una canción anónima…</div>';try{await ensureSpotifyToken();const pack=gamePackage();if(pack.length<4)throw new Error('El paquete necesita al menos cuatro canciones.');const chosen=nextRandomSong(pack);const choices=randomize([chosen,...randomize(pack.filter(x=>x.id!==chosen.id)).slice(0,3)]);const track=await spotifySearchTrack(chosen);if(!track)throw new Error('No se encontró la versión de álbum de esta canción en Spotify.');await spotifyApi('me/player',{method:'PUT',body:JSON.stringify({device_ids:[spotifyDeviceId],play:false})});await wait(350);await spotifyApi(`me/player/play?device_id=${encodeURIComponent(spotifyDeviceId)}`,{method:'PUT',body:JSON.stringify({uris:[track.uri],position_ms:0})});await waitForSpotifyTrack(track.uri);await spotifyPlayer.seek(0);await wait(180);await spotifyPlayer.resume();activeGameTrack={...chosen,spotifyUri:track.uri,correctIndex:choices.findIndex(x=>x.id===chosen.id)};$('#gamePlayer').innerHTML=`<div class="row between"><div><div class="eyebrow">CANCIÓN ANÓNIMA</div><h3 style="margin:6px 0">¿Cuál está sonando?</h3><p>Escucha con atención. El título y el artista están ocultos.</p></div><span class="badge">Ronda</span></div><div class="card" style="margin:14px 0;background:#f2f0e9;box-shadow:none;text-align:center"><div style="font-size:30px">🎧</div><strong>Reproduciendo en este dispositivo</strong><p class="tiny">La canción se reproduce desde el segundo 0.</p><div class="row" style="justify-content:center;margin-top:12px"><button class="btn secondary" id="gamePause">Pausar</button><button class="btn secondary" id="gameResume">Continuar</button></div></div><p style="margin-bottom:10px">ADIVINA:</p><div class="grid" id="gameAnswerOptions">${choices.map((x,i)=>`<button class="quiz-option" data-game-answer="${i}">${escapeHTML(x.title)}</button>`).join('')}</div><div id="gameFeedback"></div>`;$('#gamePause').onclick=()=>spotifyPlayer.pause();$('#gameResume').onclick=()=>spotifyPlayer.resume();$('#gameStop').disabled=false}catch(err){$('#gamePlayer').innerHTML=`<div class="feedback bad">${escapeHTML(err.message)}</div><button class="btn secondary" id="gameRetry" style="margin-top:10px">Reintentar</button>`;$('#gameRetry').onclick=startGameRound}finally{gameRoundBusy=false;$('#gameStart').disabled=!spotifyReady}}
-$('#spotifyLogin').addEventListener('click',spotifyLogin);$('#gameStart').addEventListener('click',startGameRound);$('#gameStop').addEventListener('click',()=>{spotifyPlayer?.pause();activeGameTrack=null;$('#gameStop').disabled=true;$('#gamePlayer').innerHTML='<div class="empty">Reproducción detenida. Pulsa Jugar para otra canción aleatoria.</div>'});
-$('#gameCategories').addEventListener('click',e=>{const b=e.target.closest('[data-game-category]');if(b){gameCategory=b.dataset.gameCategory;$('#gameCategories').querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));spotifyPlayer?.pause();activeGameTrack=null;gameDeck=[];gameDeckCategory=gameCategory;$('#gamePlayer').innerHTML='<div class="empty">Pulsa Jugar para recibir una canción aleatoria y anónima.</div>';renderGame()}});
-document.addEventListener('click',e=>{const ans=e.target.closest('[data-game-answer]');if(ans&&activeGameTrack){const ok=+ans.dataset.gameAnswer===activeGameTrack.correctIndex;$('#gameAnswerOptions').querySelectorAll('button').forEach(b=>b.disabled=true);if(ok)gameScore++;spotifyPlayer?.pause();$('#gameFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'¡Correcto! +1 punto.':'No era esa.'} La respuesta era: <strong>${escapeHTML(activeGameTrack.title)}</strong> — ${escapeHTML(activeGameTrack.artist)}.</div><button class="btn" id="nextGameRound" style="margin-top:12px">Siguiente canción</button>`;$('#gameScoreBadge').textContent='Puntos: '+gameScore;$('#nextGameRound').onclick=startGameRound}});
-(async()=>{if(new URLSearchParams(location.search).has('error')){$('#spotifyStatus').textContent='Spotify canceló o rechazó el acceso.';return}if(new URLSearchParams(location.search).has('code'))await handleSpotifyCallback();else if(readSpotifyAuth()){try{await ensureSpotifyToken();await initSpotifyPlayer()}catch(e){$('#spotifyStatus').textContent=e.message+' Inicia sesión de nuevo.';sessionStorage.removeItem(TOKEN_KEY)}}})();
 function renderAll(){
-  renderHome();renderSubjects();renderExams();renderSessions();renderCalendar();renderOther();renderGame();
+  renderHome();renderSubjects();renderExams();renderSessions();renderCalendar();renderOther();
   $("#studySubjectCount").textContent=data.subjects.length;$("#studyExamCount").textContent=data.exams.length;$("#studySessionCount").textContent=data.sessions.length;$("#studyGoalDisplay").textContent=data.goal;$("#studyGoal").value=data.goal;
   $("#userName").value=data.name||"";$("#wakeTime").value=data.wake||"07:00";$("#sleepTime").value=data.sleep||"22:30";$("#occupation").value=data.occupation||"Estudiante";
 }
 $("#dateLabel").textContent=new Intl.DateTimeFormat("es-CL",{weekday:"long",day:"numeric",month:"long"}).format(new Date()).toUpperCase();
 $("#navigation").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(b)showView(b.dataset.view)});
-$("#gameCategories").addEventListener("click",e=>{const b=e.target.closest("[data-game-category]");if(b){gameCategory=b.dataset.gameCategory;$("#gameCategories").querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));$("#gamePlayer").innerHTML='<div class="empty">Elige una canción de la lista para comenzar a jugar.</div>';renderGame()}});
-$("#gameTrackForm").addEventListener("submit",e=>{e.preventDefault();const platform=$("#gameSongPlatform").value,url=$("#gameSongUrl").value.trim();if(platform==="youtube"&&!youtubeId(url)){toast("Pega un enlace válido de YouTube");return}if(platform==="spotify"&&!spotifyId(url)){toast("Pega un enlace de canción de Spotify");return}data.gameTracks.push({id:Date.now(),category:gameCategory,title:$("#gameSongTitle").value.trim(),artist:$("#gameSongArtist").value.trim(),platform,url,correct:$("#gameCorrect").value.trim(),wrong1:$("#gameWrong1").value.trim(),wrong2:$("#gameWrong2").value.trim(),wrong3:$("#gameWrong3").value.trim()});e.target.reset();save();toast("Canción guardada en esta categoría")});
-document.addEventListener("click",e=>{const play=e.target.closest("[data-play-game]");if(play){const t=data.gameTracks.find(x=>x.id===+play.dataset.playGame);if(t)renderGamePlayer(t)}const del=e.target.closest("[data-delete-game]");if(del){data.gameTracks=data.gameTracks.filter(x=>x.id!==+del.dataset.deleteGame);save()}const ans=e.target.closest("[data-game-answer]");if(ans&&activeGameTrack){const ok=+ans.dataset.gameAnswer===activeGameTrack.correctIndex;$("#gameAnswerOptions").querySelectorAll("button").forEach(b=>b.disabled=true);if(ok)gameScore++;$("#gameFeedback").innerHTML=`<div class="feedback ${ok?"good":"bad"}">${ok?"¡Correcto! +1 punto.":"No era esa. La respuesta correcta era: "+escapeHTML(activeGameTrack.title)} </div>`;const badge=$("#gamePlayer .badge");if(badge)badge.textContent="Puntos: "+gameScore}});
 document.addEventListener("click",e=>{
   const go=e.target.closest("[data-go]");if(go)showView(go.dataset.go);
   const st=e.target.closest("[data-study-tab]");if(st)setStudyTab(st.dataset.studyTab);
@@ -455,7 +389,32 @@ $("#habitForm").addEventListener("submit",e=>{e.preventDefault();data.habits.pus
 $("#settingsForm").addEventListener("submit",e=>{e.preventDefault();data.name=$("#userName").value.trim()||"Alex";data.wake=$("#wakeTime").value;data.sleep=$("#sleepTime").value;data.occupation=$("#occupation").value;save();toast("Preferencias guardadas")});
 $("#addCalendarBtn").addEventListener("click",()=>{showView("studies");setStudyTab("sessions");toast("Puedes añadir sesiones desde Estudios")});
 $("#sessionDate").value=today();
-renderAll();renderMealPlan();renderGame();
+
+const songDeck=[
+ ["Billie Jean","Michael Jackson"],["Beat It","Michael Jackson"],["Thriller","Michael Jackson"],["Human Nature","Michael Jackson"],["Smooth Criminal","Michael Jackson"],["The Way You Make Me Feel","Michael Jackson"],["Rock with You","Michael Jackson"],["Man in the Mirror","Michael Jackson"],["Remember the Time","Michael Jackson"],["You Are Not Alone","Michael Jackson"],["Bad","Michael Jackson"],["Don't Stop 'Til You Get Enough","Michael Jackson"],["Smokin Out the Window","Silk Sonic"],["Fly As Me","Silk Sonic"],["Leave the Door Open","Silk Sonic"],["Skate","Silk Sonic"],["24K Magic","Bruno Mars"],["Treasure","Bruno Mars"],["Locked Out of Heaven","Bruno Mars"],["When I Was Your Man","Bruno Mars"],["Grenade","Bruno Mars"],["That's What I Like","Bruno Mars"],["Uptown Funk","Mark Ronson ft. Bruno Mars"],["Marry You","Bruno Mars"],["Just the Way You Are","Bruno Mars"]
+];
+let songBag=[],currentSong=null,gameScore=0,gamePlayed=0;
+function nextSong(){
+ if(!songBag.length)songBag=songDeck.map((_,i)=>i).sort(()=>Math.random()-.5);
+ currentSong=songDeck[songBag.pop()];
+ $("#gamePrompt").textContent="¿Reconoces esta canción?";
+ $("#gameStatus").textContent="Abre Spotify, escucha la canción y vuelve para comprobar tu respuesta.";
+ $("#gameAnswer").hidden=true;$("#gameAnswer").textContent="";$("#correctSongBtn").disabled=true;
+ $("#spotifySongBtn").disabled=false;$("#revealSongBtn").disabled=false;$("#nextSongBtn").disabled=true;
+ $("#spotifySongBtn").onclick=()=>window.open("https://open.spotify.com/search/"+encodeURIComponent(currentSong[0]+" "+currentSong[1]),"_blank","noopener");
+}
+$("#correctSongBtn").addEventListener("click",()=>{gameScore++;$("#gameScore").textContent=gameScore;$("#correctSongBtn").disabled=true;});
+$("#newSongBtn").addEventListener("click",nextSong);
+$("#nextSongBtn").addEventListener("click",nextSong);
+$("#revealSongBtn").addEventListener("click",()=>{
+ if(!currentSong)return;
+ $("#gameAnswer").textContent=currentSong[0]+" — "+currentSong[1];
+ $("#gameAnswer").hidden=false;$("#gameStatus").textContent="¿La adivinaste? Suma un acierto si la reconociste.";
+ gamePlayed++;$("#gamePlayed").textContent=gamePlayed;$("#correctSongBtn").disabled=false;
+ $("#gameScore").textContent=gameScore;$("#nextSongBtn").disabled=false;$("#revealSongBtn").disabled=true;
+});
+
+renderAll();renderMealPlan();
 </script>
 </body>
 </html>
